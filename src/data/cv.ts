@@ -9,7 +9,7 @@ export const profile = {
   headline: 'Electrical Engineering student · Automotive Technology · TU/e',
   location: 'Eindhoven, Netherlands',
   tagline:
-    'Electrical Engineering – Automotive Technology student at TU/e, working across power electronics, embedded systems and vehicle software.',
+    'Electrical Engineering – Automotive Technology student at TU/e, working across power electronics, embedded systems, vehicle software and security.',
   email: 'mike.michalo@gmail.com',
   // Shown in the CV header. Dutch recruiters look for both. Leave empty ('') to hide.
   workAuthorization: 'EU citizen, no work permit needed',
@@ -23,7 +23,7 @@ export const profile = {
 
 // Short professional summary, used at the top of the About section and the printable CV.
 export const summary =
-  'Electrical engineering student specialising in automotive technology, at home on both sides of the hardware/software line: from STM32 power-converter firmware and Arduino sensing to CAN bus tooling in Rust and full-stack web apps. I like understanding a system end to end, testing what I build against real measurements, and explaining clearly what was done and why.';
+  'Electrical engineering student specialising in automotive technology, at home on both sides of the hardware/software line: from STM32 power-converter firmware and Arduino sensing to CAN bus tooling in Rust and full-stack web apps. On the security side, I compete in Capture The Flag events (1st in the Beginners bracket at TrojanCTF 2026) and build passive network-monitoring tools. I like understanding a system end to end, testing what I build against real measurements, and explaining clearly what was done and why.';
 
 export const about = [
   summary,
@@ -117,11 +117,20 @@ export type Certification = {
 // Planned: MathWorks Simulink Onramp, MathWorks Stateflow Onramp, Hack The Box CPTS.
 export const certifications: Certification[] = [];
 
-// Notable coursework not shown as full projects.
-export const coursework = [
-  'C programming: seven assignments including recursive maze pathfinding and a dynamic-memory word concordance',
-  'Signals with MATLAB: Fourier series, phasors and spectral synthesis',
-  'Real-time control with MATLAB/Simulink on Speedgoat target hardware',
+// Notable coursework not shown as full projects: the course, then what you did or learned in it.
+export const coursework: { course: string; detail: string }[] = [
+  {
+    course: 'Programming in C',
+    detail: 'Seven assignments, including recursive maze pathfinding and a word concordance built on dynamic memory.',
+  },
+  {
+    course: 'Signals & systems with MATLAB',
+    detail: 'Fourier series, phasor analysis and spectral synthesis.',
+  },
+  {
+    course: 'Real-time control with Simulink',
+    detail: 'Controllers built in MATLAB/Simulink and run on Speedgoat real-time target hardware.',
+  },
 ];
 
 export const skills: { group: string; items: string[] }[] = [

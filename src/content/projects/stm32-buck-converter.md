@@ -11,6 +11,7 @@ highlights:
   - No-load protection that shuts down the PWM and flags the fault over UART
 repo: https://github.com/mikemich/WET-CBL-9
 featured: true
+cv: true
 order: 1
 ---
 

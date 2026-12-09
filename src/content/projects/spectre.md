@@ -11,6 +11,7 @@ highlights:
   - 11 research analytics on scanner behaviour, from operator rhythm to zero-day recon early warning
   - Ships as Docker images, a single binary, and a zero-egress Raspberry Pi sensor
 featured: true
+cv: true
 order: 4
 tool: Security & networking
 ---

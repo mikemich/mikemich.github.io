@@ -11,6 +11,7 @@ highlights:
   - Per-ID message rates, a signal view and a bus-load sparkline in the terminal
 repo: https://github.com/mikemich/canview
 featured: true
+cv: true
 order: 2
 tool: Automotive & embedded
 ---

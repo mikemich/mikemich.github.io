@@ -10,6 +10,7 @@ highlights:
   - Measured c_r ≈ 0.0252, used for the tank-to-wheel energy analysis
 repo: https://github.com/mikemich/Speed-measurement-system-and-led-control
 featured: true
+cv: true
 order: 7
 ---
 

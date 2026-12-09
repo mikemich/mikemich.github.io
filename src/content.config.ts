@@ -18,8 +18,10 @@ const projects = defineCollection({
       highlights: z.array(z.string()).default([]),
       // What you personally did, shown as "My contribution" on the project page and CV. Matters most for team projects.
       role: z.string().optional(),
-      // Featured projects appear on the printable CV page.
+      // Featured projects get a large card on the homepage.
       featured: z.boolean().default(false),
+      // The short list shown on the printable CV (/cv). Keep it to the few that matter most.
+      cv: z.boolean().default(false),
       // Put images in src/assets/projects and reference them relatively, e.g. ../../assets/projects/foo.jpg
       cover: image().optional(),
       link: z.url().optional(),

@@ -28,8 +28,8 @@ npm run build    # static site in dist/
 | Your photo (homepage intro + CV header) | save as `src/assets/profile.jpg`; delete it to hide |
 | Colors, fonts, spacing | `src/styles/global.css` |
 
-The printable CV at `/cv` is generated from the same data. Projects with `featured: true` appear
-on it, along with their first three `highlights`. Open it and click **Download PDF** (or print to PDF).
+The printable CV at `/cv` is generated from the same data. Projects with `cv: true` appear on it
+(keep it to a few), along with their first three `highlights`. `featured: true` only controls the homepage cards. Open it and click **Download PDF** (or print to PDF).
 Switch to **One page** (or open `/cv?mode=one-page`) for a single A4 page: top 3 projects, 2 bullets each.
 
 To add a project, copy one of the existing files in `src/content/projects/`, rename it (the filename
