@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: Cyclist Reaction-Time Simulator
 summary: A browser experiment that measures how quickly cyclists notice an overtaking bike, with and without a rear-approach warning light.
 year: '2025'

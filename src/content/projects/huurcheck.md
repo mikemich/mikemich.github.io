@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: Huurcheck – Dutch Rent Checker
 summary: An open-source Rust engine that calculates the legal maximum rent for Dutch homes with the official points system (WWS), so tenants can see whether they overpay.
 year: '2026'

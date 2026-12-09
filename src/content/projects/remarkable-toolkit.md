@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: rmpp – reMarkable Paper Pro Toolkit
 summary: A safe toolkit for running custom software on the reMarkable Paper Pro e-ink tablet over SSH, including on-device hardware reconnaissance and a self-hosted dashboard.
 year: '2026'

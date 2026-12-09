@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: Triode – Desktop Client for YouTube Music
 summary: An Electron desktop app for macOS and Windows that adds a Web Audio effects and EQ chain, headphone correction, karaoke, live meters, synced lyrics and a phone remote to YouTube Music.
 year: '2026'

@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: lightsysmon – System Monitor
 summary: A lightweight Rust command-line tool and terminal dashboard for live CPU, memory, disk, network and process monitoring.
 year: '2026'
