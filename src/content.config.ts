@@ -24,10 +24,30 @@ const projects = defineCollection({
       cover: image().optional(),
       link: z.url().optional(),
       repo: z.url().optional(),
+      // Set to list the project on the Tools page, under this group (e.g. "Security & networking").
+      tool: z.string().optional(),
       // Lower numbers show first on the homepage.
       order: z.number().default(99),
       draft: z.boolean().default(false),
     }),
 });
 
-export const collections = { projects };
+// Security writeups (CTF challenges, labs, research notes): one Markdown file each in src/content/writeups.
+// Files starting with _ (like _template.md) are ignored.
+const writeups = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/writeups' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    // Where it's from, e.g. "TrojanCTF 2026", "Hack The Box" or "Research".
+    event: z.string(),
+    // e.g. Web, Crypto, Forensics, Reversing, Pwn, OSINT, AI, Network.
+    category: z.string(),
+    difficulty: z.enum(['Easy', 'Medium', 'Hard', 'Insane']).optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, writeups };

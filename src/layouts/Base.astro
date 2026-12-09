@@ -8,7 +8,7 @@ import { profile } from '../data/cv';
 type Props = {
   title?: string;
   description?: string;
-  current?: 'projects' | 'photography' | 'cv';
+  current?: 'projects' | 'tools' | 'security' | 'photography' | 'cv';
 };
 
 const {
@@ -48,6 +48,7 @@ const person = {
     <meta property="og:type" content="website" />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />

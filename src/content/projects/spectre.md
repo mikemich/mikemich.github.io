@@ -12,6 +12,7 @@ highlights:
   - Ships as Docker images, a single binary, and a zero-egress Raspberry Pi sensor
 featured: true
 order: 4
+tool: Security & networking
 ---
 
 ## What it is

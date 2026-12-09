@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { toolGroups } from '../data/cv';
+
+// Every project with a `tool:` group in its frontmatter, grouped in the order set in cv.ts.
+const tools = (await getCollection('projects', ({ data }) => !data.draft && !!data.tool)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const groupNames = [...new Set(tools.map((t) => t.data.tool!))].sort((a, b) => {
+  const rank = (g: string) => (toolGroups.includes(g) ? toolGroups.indexOf(g) : toolGroups.length);
+  return rank(a) - rank(b);
+});
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const groups = groupNames.map((name) => ({ name, id: slug(name), items: tools.filter((t) => t.data.tool === name) }));
+
+// "canview – CAN Bus Analyzer" → name "canview", kind "CAN Bus Analyzer".
+const split = (title: string) => {
+  const [name, ...rest] = title.split(' – ');
+  return { name, kind: rest.join(' – ') };
+};
+---
+
+<Base
+  title="Tools"
+  description="Command-line utilities, analyzers and desktop tools built by Michalis Michalopoulos."
+  current="tools"
+>
+  <section class="container page">
+    <h1>Tools</h1>
+    <p class="intro muted">
+      Command-line utilities, analyzers and desktop tools I've built for my own work. Each one links to a full
+      breakdown, and to its source code where it's public.
+    </p>
+
+    {
+      groups.map((group) => (
+        <section class="group" aria-labelledby={group.id}>
+          <h2 class="section-title" id={group.id}>
+            {group.name}
+          </h2>
+          <ul class="tool-grid">
+            {group.items.map((tool) => {
+              const { name, kind } = split(tool.data.title);
+              return (
+                <li class="tool">
+                  <div class="tool-head">
+                    <h3>
+                      <a href={`/projects/${tool.id}`}>{name}</a>
+                    </h3>
+                    {tool.data.tags[0] && <span class="lang">{tool.data.tags[0]}</span>}
+                  </div>
+                  {kind && <p class="kind">{kind}</p>}
+                  <p class="summary">{tool.data.summary}</p>
+                  <ul class="tags">
+                    {tool.data.tags.slice(1, 5).map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <div class="actions">
+                    <a href={`/projects/${tool.id}`}>
+                      Details <Icon name="arrow" size={18} />
+                    </a>
+                    {tool.data.repo && (
+                      <a href={tool.data.repo} target="_blank" rel="noopener noreferrer">
+                        <Icon name="github" size={18} /> Source
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(48px, 6vw, 120px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 1.5rem + 3vw, 72px);
+    font-weight: 300;
+  }
+
+  .intro {
+    margin-top: 16px;
+    font-size: 20px;
+    max-width: 60ch;
+  }
+
+  .group {
+    margin-top: clamp(56px, 6vw, 96px);
+  }
+
+  .tool-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: var(--gap);
+  }
+
+  .tool {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--accent);
+    background: rgba(255, 255, 255, 0.02);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  /* Same green offset block as the project cards. */
+  .tool:hover,
+  .tool:focus-within {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 var(--accent);
+  }
+
+  .tool-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .tool h3 {
+    font-size: clamp(24px, 1.8vw, 30px);
+    font-weight: 500;
+  }
+
+  .tool h3 a {
+    text-decoration: none;
+  }
+
+  .tool h3 a:hover {
+    color: var(--accent);
+  }
+
+  .lang {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .kind {
+    margin-top: 4px;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .summary {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 17px;
+  }
+
+  .tags {
+    margin-top: 20px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .actions a:hover {
+    text-decoration: underline;
+  }
+</style>

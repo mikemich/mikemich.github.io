@@ -1,0 +1,139 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, writeupMeta } from '../../data/writeups';
+
+export async function getStaticPaths() {
+  const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  );
+  return writeups.map((writeup, i) => ({
+    params: { slug: writeup.id },
+    props: { writeup, next: writeups[(i + 1) % writeups.length] },
+  }));
+}
+
+type Props = { writeup: CollectionEntry<'writeups'>; next: CollectionEntry<'writeups'> };
+
+const { writeup, next } = Astro.props;
+const { title, summary, date, tags } = writeup.data;
+const { Content } = await render(writeup);
+---
+
+<Base title={title} description={summary} current="security">
+  <article class="container writeup">
+    <a class="back" href="/security#writeups"><Icon name="arrow-left" size={20} /> All writeups</a>
+
+    <header class="writeup-header">
+      <span class="eyebrow">{writeupMeta(writeup.data)}</span>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+      {
+        tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      next.id !== writeup.id && (
+        <a class="next" href={`/security/${next.id}`}>
+          <span class="eyebrow">Next writeup</span>
+          <span class="next-title">
+            {next.data.title} <Icon name="arrow" size={32} />
+          </span>
+        </a>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .writeup {
+    padding-top: clamp(48px, 6vw, 120px);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .writeup-header {
+    margin-top: clamp(32px, 4vw, 64px);
+    max-width: 1056px;
+    padding-bottom: clamp(32px, 3vw, 48px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-size: clamp(40px, 1.5rem + 3vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .summary {
+    margin-top: 20px;
+    font-size: clamp(20px, 1.4vw, 26px);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 50ch;
+  }
+
+  .date {
+    margin-top: 16px;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  .tags {
+    margin-top: 24px;
+  }
+
+  .prose {
+    margin-top: clamp(40px, 4vw, 64px);
+  }
+
+  .next {
+    display: block;
+    margin-top: clamp(80px, 9vw, 160px);
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .next-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(28px, 2.6vw, 48px);
+    font-weight: 300;
+  }
+
+  .next-title :global(svg) {
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+
+  .next:hover .next-title :global(svg) {
+    transform: translateX(6px);
+  }
+</style>

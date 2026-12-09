@@ -10,6 +10,7 @@ highlights:
   - Team development on GitHub with pull-request reviews
 featured: true
 order: 3
+# TODO: add photos and the parts you personally built.
 ---
 
 ## Overview
@@ -28,5 +29,3 @@ right destination. Faulty items are rejected by an elevator.
 - **Teamwork:** the code lived in a shared GitHub repository, with features merged through
   reviewed pull requests.
 - Delivered with documentation, an interim presentation and a final pitch.
-
-<!-- TODO: add photos and the parts you personally built. -->

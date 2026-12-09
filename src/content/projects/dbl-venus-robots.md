@@ -6,6 +6,7 @@ context: TU/e Design-Based Learning · group project
 tags: [Robotics, Embedded, OpenCV, ESP-NOW, State machines]
 featured: true
 order: 5
+# TODO: say which modules you personally built, and add photos of the robots.
 ---
 
 ## The challenge
@@ -31,5 +32,3 @@ them to a lab base, without driving into craters, off the boundary or into mount
 
 I presented the team's design progress, which covered the route algorithm and communication
 protocol, boundary and obstacle detection, and the claw.
-
-<!-- TODO: say which modules you personally built, and add photos of the robots. -->

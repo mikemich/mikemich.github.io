@@ -10,6 +10,7 @@ highlights:
   - Money handled as integer cents, all text in Dutch and English, no tracking
 featured: false
 order: 15
+tool: Everyday utilities
 ---
 
 ## The problem

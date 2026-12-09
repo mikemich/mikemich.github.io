@@ -9,6 +9,7 @@ highlights:
   - STFT, spectral peak picking and 32-bit anchor–target hashes stored in SQLite
   - Identifies songs from files or live microphone input with a confidence score
 featured: true
+tool: Audio & music
 order: 10
 ---
 

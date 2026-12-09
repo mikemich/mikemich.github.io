@@ -12,6 +12,7 @@ highlights:
 repo: https://github.com/mikemich/canview
 featured: true
 order: 2
+tool: Automotive & embedded
 ---
 
 ## Why
