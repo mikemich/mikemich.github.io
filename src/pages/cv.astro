@@ -12,8 +12,8 @@ const ONE_PAGE_PROJECTS = 3;
 const ONE_PAGE_HIGHLIGHTS = 2;
 const ONE_PAGE_EXPERIENCE = 1;
 
-// The printable CV pulls from the same data as the rest of the site.
-const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).sort(
+// The printable CV pulls from the same data as the rest of the site: only projects marked `cv: true`.
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.cv)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
@@ -173,9 +173,13 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
           }
 
           <section class="extra">
-            <h2>Coursework</h2>
-            <ul class="plain">
-              {coursework.map((c) => <li>{c}</li>)}
+            <h2>Selected coursework</h2>
+            <ul class="plain coursework">
+              {coursework.map((c) => (
+                <li>
+                  <strong>{c.course}</strong> <span class="muted-print">· {c.detail}</span>
+                </li>
+              ))}
             </ul>
           </section>
 
