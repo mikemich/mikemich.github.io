@@ -10,6 +10,7 @@ highlights:
   - Universal binary built on each release tag, installable from my own Homebrew tap
 repo: https://github.com/mikemich/appsassin
 featured: false
+tool: Developer & terminal
 order: 25
 ---
 

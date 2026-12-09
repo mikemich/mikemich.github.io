@@ -9,6 +9,7 @@ highlights:
   - In-memory trigram index for fuzzy title search across several archives at once
   - Terminal UI (ratatui) and a local web server in the same binary
 featured: false
+tool: Everyday utilities
 order: 24
 ---
 

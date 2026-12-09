@@ -13,6 +13,7 @@ highlights:
 repo: https://github.com/mikemich/minimide
 featured: false
 order: 14
+tool: Developer & terminal
 ---
 
 ## The idea

@@ -11,6 +11,7 @@ highlights:
 repo: https://github.com/mikemich/4WWB0-Design
 featured: true
 order: 6
+# TODO: add photos of the prototype and final device.
 ---
 
 ## Overview
@@ -26,5 +27,3 @@ logistics analysis, a marketing campaign and a final pitch.
 - **On/off control with hysteresis:** a heater holds the hot side at 41–45 °C and a **Peltier
   element** holds the cold side at 10–14 °C, without chattering around the setpoint.
 - Temperatures are logged over serial for testing.
-
-<!-- TODO: add photos of the prototype and final device. -->

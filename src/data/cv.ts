@@ -31,10 +31,10 @@ export const about = [
 ];
 
 export const goals = [
-  'Finish my studies in the engineering department.',
-  'Acquire the skills to become a well-rounded engineer.',
-  'Develop as a professional in the engineering industry.',
-  'Gain multidisciplinary experience in technical and management positions.',
+  'Complete my BSc in Electrical Engineering – Automotive Technology at TU/e.',
+  'Build a broad engineering foundation, from power electronics and embedded systems to software and security.',
+  'Grow as a professional in the engineering industry.',
+  'Gain multidisciplinary experience in both technical and management roles.',
 ];
 
 export type TimelineItem = {
@@ -90,6 +90,8 @@ export type Award = {
   detail: string;
   // One-line version used by the one-page CV.
   short: string;
+  // Also list it under "CTF results" on the Security page.
+  ctf?: boolean;
 };
 
 export const awards: Award[] = [
@@ -100,6 +102,7 @@ export const awards: Award[] = [
     detail:
       '1st of 37 teams in the Beginners bracket and 5th of 63 teams overall, behind only four Advanced-bracket teams, in a day-long team Capture The Flag at TU/e organised by E.S.H.A. Trojan and WhiteHats B.V. Challenges covered web, cryptography, forensics, reverse engineering, binary exploitation, OSINT and AI.',
     short: '1st of 37 teams (Beginners) and 5th of 63 overall in a day-long team CTF at TU/e.',
+    ctf: true,
   },
 ];
 
@@ -163,7 +166,32 @@ export const languages = [
 
 export const interests = ['Photography', 'Music (bass guitar)', 'Electronics & circuit design', 'Server hardware & homelab'];
 
+// The Security page (/security). Writeups are Markdown files in src/content/writeups.
+export const security = {
+  intro:
+    'I train in offensive security through Capture The Flag competitions and the Hack The Box and TryHackMe platforms, and build defensive tooling such as Spectre, a passive network-intelligence platform. This page collects my competition results, security projects and writeups.',
+  // Training platforms. Add your public profile URL to link it; leave '' to show the name only.
+  platforms: [
+    { name: 'Hack The Box', href: '' },
+    { name: 'TryHackMe', href: '' },
+  ],
+  // Projects carrying any of these tags are listed under "Security projects".
+  projectTags: ['Security', 'Reverse engineering'],
+};
+
+// The Tools page (/tools) lists every project with a `tool:` group in its frontmatter,
+// in this group order. Groups not listed here come last.
+export const toolGroups = [
+  'Security & networking',
+  'Automotive & embedded',
+  'Audio & music',
+  'Developer & terminal',
+  'Everyday utilities',
+];
+
 // Turn sections on or off.
 export const features = {
   photography: true,
+  security: true,
+  tools: true,
 };

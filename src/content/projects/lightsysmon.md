@@ -11,6 +11,7 @@ highlights:
 repo: https://github.com/mikemich/lightsysmon
 featured: false
 order: 16
+tool: Developer & terminal
 ---
 
 ## What it does

@@ -4,8 +4,17 @@ import { getCollection } from 'astro:content';
 // A small hand-written sitemap, so search engines find every project page.
 export const GET: APIRoute = async ({ site }) => {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
+  const writeups = await getCollection('writeups', ({ data }) => !data.draft);
   // Trailing slashes match how GitHub Pages serves the built directories (and the canonical links).
-  const paths = ['/', '/cv/', '/photography/', ...projects.map((p) => `/projects/${p.id}/`)];
+  const paths = [
+    '/',
+    '/cv/',
+    '/tools/',
+    '/security/',
+    '/photography/',
+    ...projects.map((p) => `/projects/${p.id}/`),
+    ...writeups.map((w) => `/security/${w.id}/`),
+  ];
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site).href}</loc></url>`).join('\n');
 
   return new Response(

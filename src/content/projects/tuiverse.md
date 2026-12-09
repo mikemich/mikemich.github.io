@@ -6,6 +6,7 @@ context: Personal project
 tags: [Go, Bubble Tea, TUI, Plugins]
 featured: false
 order: 18
+tool: Developer & terminal
 ---
 
 ## What it is

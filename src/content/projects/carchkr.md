@@ -9,6 +9,7 @@ highlights:
   - Licence-plate extractor that recognises the 14 official Dutch plate formats in pasted ad text
   - No backend and no tracking; 27 unit tests, including one that checks the data-licence wording
 featured: false
+tool: Automotive & embedded
 order: 10.5
 ---
 

@@ -6,6 +6,7 @@ context: Personal project
 tags: [Embedded Linux, SSH, Shell, Reverse engineering]
 featured: false
 order: 19
+tool: Automotive & embedded
 ---
 
 ## What it is

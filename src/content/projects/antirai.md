@@ -9,6 +9,7 @@ highlights:
   - Per-device verdict (likely infected, suspicious, exposed, clean) with reasons and pcap evidence
   - Own byte-level packet decoder, cross-checked against scapy and fuzzed with 100k mutated frames
 featured: false
+tool: Security & networking
 order: 12
 ---
 

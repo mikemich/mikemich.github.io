@@ -10,6 +10,7 @@ highlights:
   - Velocity, pressure, temperature and density views, with vortex shedding behind obstacles
 featured: true
 order: 8
+# TODO: add a screenshot or GIF of the simulation running.
 ---
 
 ## What it is
@@ -40,5 +41,3 @@ Cycle between **velocity** (hue = direction, brightness = speed), **pressure**
 Put a heat source at the bottom, a metal bar on top of it and an obstacle mid-screen, then
 switch to the temperature view: you'll see convection columns, cooling at the top and
 vortex shedding behind the obstacle.
-
-<!-- TODO: add a screenshot or GIF of the simulation running. -->

@@ -1,7 +1,7 @@
 # cvweb
 
-Personal website and CV for Michalis Michalopoulos, built with [Astro](https://astro.build) from the
-"Personal Website" Figma design.
+Personal website and CV for Michalis Michalopoulos: projects, tools, security writeups, photography and a
+printable CV. Built with [Astro](https://astro.build) from the "Personal Website" Figma design.
 
 Live at **https://mikemich.github.io/**. Every push to `main` rebuilds and deploys the site with
 GitHub Actions (`.github/workflows/deploy.yml`).
@@ -20,6 +20,9 @@ npm run build    # static site in dist/
 | --- | --- |
 | Name, intro, email, GitHub/LinkedIn links, about, goals, experience, education, skills | `src/data/cv.ts` |
 | Projects (one Markdown file each; the body is the project's detail page) | `src/content/projects/*.md` |
+| Tools page (`/tools`): which projects appear and under which group | `tool:` in a project's frontmatter; group order in `src/data/cv.ts` |
+| Security page (`/security`): intro, training platforms, CTF results (`ctf: true` on an award) | `src/data/cv.ts` |
+| Security writeups (one Markdown file each, shown at `/security/<filename>`) | `src/content/writeups/*.md`, start from `_template.md` |
 | Project cover images | `src/assets/projects/`, then set `cover:` in the project's frontmatter |
 | Photos for the gallery (filename sets order and caption, e.g. `02-night-alley__maastricht.jpg` → "Night alley · Maastricht") | `src/assets/photos/` |
 | Your photo (homepage intro + CV header) | save as `src/assets/profile.jpg`; delete it to hide |
@@ -31,3 +34,9 @@ Switch to **One page** (or open `/cv?mode=one-page`) for a single A4 page: top 3
 
 To add a project, copy one of the existing files in `src/content/projects/`, rename it (the filename
 becomes the URL), and edit the frontmatter. Set `draft: true` to hide one.
+
+To add a writeup, copy `src/content/writeups/_template.md` to a new file without the leading `_`, fill it in
+and remove `draft: true`. Only publish flags once the event is over and if the organisers allow it.
+
+Keep notes to yourself as `# TODO …` comments in the frontmatter, not as `<!-- -->` comments in the body:
+HTML comments end up in the published page source.

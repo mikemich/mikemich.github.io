@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found" description="This page doesn't exist.">
+  <section class="container not-found">
+    <span class="eyebrow">404</span>
+    <h1>This page doesn't exist.</h1>
+    <p class="muted">It may have moved, or the link may be mistyped.</p>
+    <a class="home" href="/"><Icon name="arrow-left" size={20} /> Back to the homepage</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    padding-top: clamp(64px, 9vw, 180px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 1.5rem + 3vw, 72px);
+    font-weight: 300;
+  }
+
+  p {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 18px;
+  }
+
+  .home:hover {
+    text-decoration: underline;
+  }
+</style>

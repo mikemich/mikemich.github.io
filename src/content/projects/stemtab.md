@@ -10,6 +10,7 @@ highlights:
   - Exports ASCII tab, MusicXML with a real TAB staff, MIDI and JSON
 repo: https://github.com/mikemich/stemtab
 featured: true
+tool: Audio & music
 order: 9
 ---
 
