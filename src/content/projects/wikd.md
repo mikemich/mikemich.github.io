@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: wikid – Offline Wikipedia Reader
 summary: A single Rust binary that reads offline Wikipedia and other Kiwix ZIM archives in the terminal or the browser, with its own ZIM parser and fuzzy title search.
 year: '2026'

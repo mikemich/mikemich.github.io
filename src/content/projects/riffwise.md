@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: Riffwise – Song Analysis and Practice App
 summary: A web app that splits a song into instruments and detects its chords, key, tempo, meter and drums, then turns it into a practice session with loops, tabs and lyrics.
 year: '2026'

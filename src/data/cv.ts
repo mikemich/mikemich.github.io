@@ -23,12 +23,12 @@ export const profile = {
 
 // Short, neutral summary for the printable CV (/cv). Keep this one plain: no smileys.
 export const summary =
-  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026) and build passive network-monitoring tools. I like understanding how a whole system works and checking what I build against real measurements.';
+  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026), build passive network-monitoring tools, and have had nine bug fixes merged into the Linux kernel (ksmbd, netfilter, AppArmor and the SMB client). I like understanding how a whole system works and checking what I build against real measurements.';
 
 // The About section on the homepage. This is the casual version, in my own words.
 export const about = [
   "I'm an Electrical Engineering student at TU/e, specialising in automotive technology. I like working on both the hardware and the software side, so my projects go from STM32 power-converter firmware and Arduino sensors to CAN bus tools in Rust and the odd web app.",
-  "Lately I've also been getting into security, mostly through Capture The Flag events with my team (we came 1st in the Beginners bracket at TrojanCTF 2026) and by building small network-monitoring tools.",
+  "Lately I've also been getting into security, mostly through Capture The Flag events with my team (we came 1st in the Beginners bracket at TrojanCTF 2026) and by building small network-monitoring tools. A few of my bug fixes have been merged into the Linux kernel, mostly in ksmbd, its SMB server.",
   "Outside of uni I build little tools for myself, design circuits like amplifiers, power supplies and sensors, keep a few servers running at home and take a lot of photos. I speak English and Greek.",
 ];
 
@@ -180,7 +180,7 @@ export const interests = ['Photography', 'Music (bass guitar)', 'Electronics & c
 // The Security page (/security). Writeups are Markdown files in src/content/writeups.
 export const security = {
   intro:
-    "I got into security through Capture The Flag events, and I practise on Hack The Box and TryHackMe. I also build defensive tools, like Spectre, which watches network traffic passively. Here you'll find my CTF results, security projects and writeups of challenges I've solved.",
+    "I got into security through Capture The Flag events, and I practise on Hack The Box and TryHackMe. I also build defensive tools, like Spectre, which watches network traffic passively, and fix bugs in the Linux kernel. Here you'll find my CTF results, kernel patches, security projects and writeups of challenges I've solved.",
   // Training platforms. Add your public profile URL to link it; leave '' to show the name only.
   platforms: [
     { name: 'Hack The Box', href: '' },
@@ -189,6 +189,78 @@ export const security = {
   // Projects carrying any of these tags are listed under "Security projects".
   projectTags: ['Security', 'Reverse engineering'],
 };
+
+// Patches merged upstream, listed on the Security page (newest first).
+// `stable` marks patches that were also sent to the stable kernel trees.
+export type Patch = {
+  date: string; // YYYY-MM-DD, when it was committed
+  subject: string; // the commit subject, as upstream has it
+  detail: string; // one plain sentence on what it fixed
+  href: string;
+  stable?: boolean;
+};
+
+export const kernelPatches: Patch[] = [
+  {
+    date: '2026-12-03',
+    subject: 'smb: compress: fix LZ77 match length on big-endian',
+    detail: "The SMB client's LZ77 compressor counted matching bytes from the wrong end on big-endian machines, which could corrupt compressed data.",
+    href: 'https://git.kernel.org/torvalds/c/9b62aa64ed00',
+    stable: true,
+  },
+  {
+    date: '2026-11-13',
+    subject: 'ksmbd: sign the last response of a compound that ends early',
+    detail: 'When an SMB2 compound ended early, the server signed the wrong response, so clients could not verify either signature.',
+    href: 'https://git.kernel.org/torvalds/c/3d322b98b566',
+  },
+  {
+    date: '2026-11-10',
+    subject: 'ksmbd: refuse reauthentication of an expired session as another user',
+    detail: "An expired SMB session could be reauthenticated over NTLM as a different user, who then took over the original user's open files and shares.",
+    href: 'https://git.kernel.org/torvalds/c/265709f9dc27',
+    stable: true,
+  },
+  {
+    date: '2026-10-23',
+    subject: 'ksmbd: select CRYPTO_AES',
+    detail: 'SMB3 encryption failed on kernels built without an AES cipher, because ksmbd did not pull one in.',
+    href: 'https://git.kernel.org/torvalds/c/2c36c4a86104',
+  },
+  {
+    date: '2026-10-21',
+    subject: 'ksmbd: restore Kerberos logins with released ksmbd-tools',
+    detail: 'A change to the kernel/userspace message layout broke Kerberos logins with every released ksmbd-tools. Comes with a matching ksmbd-tools patch.',
+    href: 'https://git.kernel.org/torvalds/c/0fec4c24e197',
+    stable: true,
+  },
+  {
+    date: '2026-10-20',
+    subject: 'netfilter: flowtable: extend ct timeout of offloaded GRE flows',
+    detail: 'Offloaded GRE flows hit a kernel warning reported by syzbot (a crash with panic_on_warn) and were torn down right away.',
+    href: 'https://git.kernel.org/torvalds/c/46ecda278f6e',
+    stable: true,
+  },
+  {
+    date: '2026-10-20',
+    subject: 'apparmor: check address length before reading AF_UNSPEC bind address',
+    detail: 'AppArmor read bytes the caller never supplied when checking a short bind() address.',
+    href: 'https://git.kernel.org/torvalds/c/4890a8b1a9df',
+  },
+  {
+    date: '2026-10-20',
+    subject: 'ksmbd: reject FILE_ATTRIBUTE_TEMPORARY on directories',
+    detail: 'ksmbd accepted an attribute the SMB spec forbids on directories. It now refuses it, like Samba does.',
+    href: 'https://git.kernel.org/torvalds/c/8323aab48525',
+  },
+  {
+    date: '2026-10-19',
+    subject: 'ksmbd: accept share config responses from ksmbd-tools before 3.5.3',
+    detail: 'After a bounds-check change, shares stopped working with older ksmbd-tools releases.',
+    href: 'https://git.kernel.org/torvalds/c/4f1ce9ffb996',
+    stable: true,
+  },
+];
 
 // The Tools page (/tools) lists every project with a `tool:` group in its frontmatter,
 // in this group order. Groups not listed here come last.

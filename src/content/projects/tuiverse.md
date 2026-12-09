@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: Tuiverse – A Universe of Terminal Apps
 summary: A plugin-based terminal shell in Go that wraps services like Hacker News, Reddit, Spotify, GitHub and weather into one keyboard-driven interface.
 year: '2026'

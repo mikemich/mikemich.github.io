@@ -1,4 +1,5 @@
 ---
+draft: true # hidden from the site; set to false to bring it back
 title: ScienceDaily – One Paper a Day
 summary: A native SwiftUI app for iOS and Mac that serves one recent arXiv paper a day, condensed to read over coffee, with home-screen widgets.
 year: '2026'
