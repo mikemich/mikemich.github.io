@@ -31,8 +31,7 @@ const timeline = [
       <span class="thin"> living in {profile.location}</span>
     </h1>
     <p class="hero-sub">
-      {profile.tagline}{' '}
-      <a class="link-accent" href="#contact">Get in touch</a> or <a class="link-accent" href="/cv">view my CV</a>.
+      {profile.tagline}
     </p>
     </div>
     {
@@ -196,7 +195,7 @@ const timeline = [
             ))}
           </div>
         ) : (
-          <p class="muted">A selection of my photos is on the way.</p>
+          <p class="muted">Some photos are coming soon.</p>
         )}
         <a class="more-link" href="/photography">
           See the gallery <Icon name="arrow" size={20} />
@@ -207,7 +206,7 @@ const timeline = [
 
   <section id="contact" class="section container contact">
     <h2 class="section-title">Contact</h2>
-    <p class="contact-lead">Have a project, a role or a question in mind?</p>
+    <p class="contact-lead">Want to chat about a project, a role or anything else? Send me an email o/</p>
     <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
     <p class="muted contact-loc">Based in {profile.location}</p>
   </section>

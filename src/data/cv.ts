@@ -9,7 +9,7 @@ export const profile = {
   headline: 'Electrical Engineering student · Automotive Technology · TU/e',
   location: 'Eindhoven, Netherlands',
   tagline:
-    'Electrical Engineering – Automotive Technology student at TU/e, working across power electronics, embedded systems, vehicle software and security.',
+    "I study Electrical Engineering (Automotive Technology) at TU/e and spend most of my time on power electronics, embedded systems, car software and a bit of security :)",
   email: 'mike.michalo@gmail.com',
   // Shown in the CV header. Dutch recruiters look for both. Leave empty ('') to hide.
   workAuthorization: 'EU citizen, no work permit needed',
@@ -21,20 +21,22 @@ export const profile = {
   },
 };
 
-// Short professional summary, used at the top of the About section and the printable CV.
+// Short, neutral summary for the printable CV (/cv). Keep this one plain: no smileys.
 export const summary =
-  'Electrical engineering student specialising in automotive technology, at home on both sides of the hardware/software line: from STM32 power-converter firmware and Arduino sensing to CAN bus tooling in Rust and full-stack web apps. On the security side, I compete in Capture The Flag events (1st in the Beginners bracket at TrojanCTF 2026) and build passive network-monitoring tools. I like understanding a system end to end, testing what I build against real measurements, and explaining clearly what was done and why.';
+  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026) and build passive network-monitoring tools. I like understanding how a whole system works and checking what I build against real measurements.';
 
+// The About section on the homepage. This is the casual version, in my own words.
 export const about = [
-  summary,
-  'Outside the lab I build my own tools, design circuits such as amplifiers, power supplies and sensors, run and maintain server hardware, and spend a lot of time behind a camera. I work comfortably in multidisciplinary teams and am fluent in English and Greek.',
+  "I'm an Electrical Engineering student at TU/e, specialising in automotive technology. I like working on both the hardware and the software side, so my projects go from STM32 power-converter firmware and Arduino sensors to CAN bus tools in Rust and the odd web app.",
+  "Lately I've also been getting into security, mostly through Capture The Flag events with my team (we came 1st in the Beginners bracket at TrojanCTF 2026) and by building small network-monitoring tools.",
+  "Outside of uni I build little tools for myself, design circuits like amplifiers, power supplies and sensors, keep a few servers running at home and take a lot of photos. I speak English and Greek.",
 ];
 
 export const goals = [
-  'Complete my BSc in Electrical Engineering – Automotive Technology at TU/e.',
-  'Build a broad engineering foundation, from power electronics and embedded systems to software and security.',
-  'Grow as a professional in the engineering industry.',
-  'Gain multidisciplinary experience in both technical and management roles.',
+  'Finish my BSc in Electrical Engineering – Automotive Technology at TU/e.',
+  'Keep learning across power electronics, embedded systems, software and security.',
+  'Start working in the engineering industry and keep learning on the job.',
+  'Try both technical and management roles.',
 ];
 
 export type TimelineItem = {
@@ -100,7 +102,7 @@ export const awards: Award[] = [
     event: 'WhiteHats TrojanCTF 2026',
     date: 'May 2026',
     detail:
-      '1st of 37 teams in the Beginners bracket and 5th of 63 teams overall, behind only four Advanced-bracket teams, in a day-long team Capture The Flag at TU/e organised by E.S.H.A. Trojan and WhiteHats B.V. Challenges covered web, cryptography, forensics, reverse engineering, binary exploitation, OSINT and AI.',
+      '1st of 37 teams in the Beginners bracket (5th of 63 overall) at a day-long team Capture The Flag at TU/e, organised by E.S.H.A. Trojan and WhiteHats B.V. Challenges covered web, cryptography, forensics, reverse engineering, binary exploitation, OSINT and AI.',
     short: '1st of 37 teams (Beginners) and 5th of 63 overall in a day-long team CTF at TU/e.',
     ctf: true,
   },
@@ -178,7 +180,7 @@ export const interests = ['Photography', 'Music (bass guitar)', 'Electronics & c
 // The Security page (/security). Writeups are Markdown files in src/content/writeups.
 export const security = {
   intro:
-    'I train in offensive security through Capture The Flag competitions and the Hack The Box and TryHackMe platforms, and build defensive tooling such as Spectre, a passive network-intelligence platform. This page collects my competition results, security projects and writeups.',
+    "I got into security through Capture The Flag events, and I practise on Hack The Box and TryHackMe. I also build defensive tools, like Spectre, which watches network traffic passively. Here you'll find my CTF results, security projects and writeups of challenges I've solved.",
   // Training platforms. Add your public profile URL to link it; leave '' to show the name only.
   platforms: [
     { name: 'Hack The Box', href: '' },

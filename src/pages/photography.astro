@@ -15,7 +15,7 @@ const items = await Promise.all(
 <Base title="Photography" description="Photography by Michalis Michalopoulos." current="photography">
   <section class="container gallery-page">
     <h1>Photography</h1>
-    <p class="intro muted">Things I've seen through the lens.</p>
+    <p class="intro muted">Some of the photos I've taken. Click one to see it bigger.</p>
 
     {
       items.length > 0 ? (
@@ -36,7 +36,7 @@ const items = await Promise.all(
         </ul>
       ) : (
         <div class="empty">
-          <p>The gallery is on its way.</p>
+          <p>The gallery is coming soon.</p>
         </div>
       )
     }
