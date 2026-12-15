@@ -23,7 +23,7 @@ export const profile = {
 
 // Short, neutral summary for the printable CV (/cv). Keep this one plain: no smileys.
 export const summary =
-  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026), build passive network-monitoring tools, and have had nine bug fixes merged into the Linux kernel (ksmbd, netfilter, AppArmor and the SMB client). I like understanding how a whole system works and checking what I build against real measurements.';
+  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026), build passive network-monitoring tools, and have had nine bug fixes merged into the Linux kernel (ksmbd, netfilter, AppArmor and the SMB client), one of them CVE-2026-143080. I like understanding how a whole system works and checking what I build against real measurements.';
 
 // The About section on the homepage. This is the casual version, in my own words.
 export const about = [
@@ -198,6 +198,7 @@ export type Patch = {
   detail: string; // one plain sentence on what it fixed
   href: string;
   stable?: boolean;
+  cve?: string; // CVE id, if one was assigned
 };
 
 export const kernelPatches: Patch[] = [
@@ -220,6 +221,7 @@ export const kernelPatches: Patch[] = [
     detail: "An expired SMB session could be reauthenticated over NTLM as a different user, who then took over the original user's open files and shares.",
     href: 'https://git.kernel.org/torvalds/c/265709f9dc27',
     stable: true,
+    cve: 'CVE-2026-143080',
   },
   {
     date: '2026-10-23',

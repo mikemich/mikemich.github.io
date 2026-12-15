@@ -72,7 +72,7 @@ const securitySkills = skills.find((s) => s.group === 'Security')?.items ?? [];
                     <span class="w-title mono">{k.subject}</span>
                     <span class="w-summary">{k.detail}</span>
                   </span>
-                  <span class="w-meta">{k.stable ? 'Mainline · stable' : 'Mainline'}</span>
+                  <span class="w-meta">{[k.cve, 'Mainline', k.stable && 'stable'].filter(Boolean).join(' · ')}</span>
                 </a>
               </li>
             ))}
