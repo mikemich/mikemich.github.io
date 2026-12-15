@@ -20,6 +20,11 @@ export const profile = {
     fingerprint: '3878 F57E 9224 BC96 E190 77D4 BA6E 0E2E 3105 3DC4',
     file: '/pgp.asc',
   },
+  // /.well-known/security.txt (RFC 9116). Expires must be under a year away: bump it every year.
+  securityTxt: {
+    expires: '2027-12-01T00:00:00.000Z',
+    languages: 'en, el',
+  },
   // Leave a link empty ('') to hide its icon.
   links: {
     github: 'https://github.com/mikemich',

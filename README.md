@@ -20,6 +20,7 @@ npm run build    # static site in dist/
 | --- | --- |
 | Name, intro, email, GitHub/LinkedIn links, About page (bio, goals, experience, education, skills) | `src/data/cv.ts` |
 | PGP key on the Contact page | public key in `public/pgp.asc`, fingerprint in `profile.pgp` in `src/data/cv.ts` |
+| `/.well-known/security.txt` (renew `expires` every year) | `profile.securityTxt` in `src/data/cv.ts` |
 | Linux kernel patches (Security page and CV) | `kernelPatches` in `src/data/cv.ts` |
 | Projects (one Markdown file each; the body is the project's detail page) | `src/content/projects/*.md` |
 | Tools page (`/tools`): which projects appear and under which group | `tool:` in a project's frontmatter; group order in `src/data/cv.ts` |
