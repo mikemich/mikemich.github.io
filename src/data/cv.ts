@@ -14,6 +14,12 @@ export const profile = {
   // Shown in the CV header. Dutch recruiters look for both. Leave empty ('') to hide.
   workAuthorization: 'EU citizen, no work permit needed',
   availability: '', // TODO: e.g. 'Available 16–20 h/week from Feb 2027'
+  // PGP key, shown on the Contact page. Put the ASCII-armored public key in public/pgp.asc
+  // and its fingerprint here. Leave fingerprint empty ('') to hide the section.
+  pgp: {
+    fingerprint: '3878 F57E 9224 BC96 E190 77D4 BA6E 0E2E 3105 3DC4',
+    file: '/pgp.asc',
+  },
   // Leave a link empty ('') to hide its icon.
   links: {
     github: 'https://github.com/mikemich',
@@ -23,7 +29,7 @@ export const profile = {
 
 // Short, neutral summary for the printable CV (/cv). Keep this one plain: no smileys.
 export const summary =
-  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software: STM32 power-converter firmware, Arduino sensing, CAN bus tooling in Rust and web apps. I also take part in Capture The Flag competitions (1st in the Beginners bracket at TrojanCTF 2026), build passive network-monitoring tools, and have had nine bug fixes merged into the Linux kernel (ksmbd, netfilter, AppArmor and the SMB client), one of them CVE-2026-143080. I like understanding how a whole system works and checking what I build against real measurements.';
+  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software, from STM32 power-converter firmware to CAN bus tooling in Rust. On the security side I compete in Capture The Flag events and fix bugs in the Linux kernel. I like understanding how a whole system works and checking what I build against real measurements.';
 
 // The About section on the homepage. This is the casual version, in my own words.
 export const about = [

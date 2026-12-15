@@ -18,7 +18,9 @@ npm run build    # static site in dist/
 
 | What | Where |
 | --- | --- |
-| Name, intro, email, GitHub/LinkedIn links, about, goals, experience, education, skills | `src/data/cv.ts` |
+| Name, intro, email, GitHub/LinkedIn links, About page (bio, goals, experience, education, skills) | `src/data/cv.ts` |
+| PGP key on the Contact page | public key in `public/pgp.asc`, fingerprint in `profile.pgp` in `src/data/cv.ts` |
+| Linux kernel patches (Security page and CV) | `kernelPatches` in `src/data/cv.ts` |
 | Projects (one Markdown file each; the body is the project's detail page) | `src/content/projects/*.md` |
 | Tools page (`/tools`): which projects appear and under which group | `tool:` in a project's frontmatter; group order in `src/data/cv.ts` |
 | Security page (`/security`): intro, training platforms, CTF results (`ctf: true` on an award) | `src/data/cv.ts` |
@@ -29,7 +31,7 @@ npm run build    # static site in dist/
 | Colors, fonts, spacing | `src/styles/global.css` |
 
 The printable CV at `/cv` is generated from the same data. Projects with `cv: true` appear on it
-(keep it to a few), along with their first three `highlights`. `featured: true` only controls the homepage cards. Open it and click **Download PDF** (or print to PDF).
+(keep it to a few), along with their first three `highlights`. `featured: true` puts a project in the cards at the top of `/projects`; the homepage shows the first three. Open it and click **Download PDF** (or print to PDF).
 Switch to **One page** (or open `/cv?mode=one-page`) for a single A4 page: top 3 projects, 2 bullets each.
 
 To add a project, copy one of the existing files in `src/content/projects/`, rename it (the filename

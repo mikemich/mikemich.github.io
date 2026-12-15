@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { profile, summary, experience, education, coursework, awards, certifications, skills, languages, interests } from '../data/cv';
+import { profile, summary, experience, education, awards, kernelPatches, certifications, skills, languages } from '../data/cv';
 import { profilePhoto } from '../data/profilePhoto';
 
 // One-page mode shows the first ONE_PAGE_PROJECTS projects (ONE_PAGE_HIGHLIGHTS bullets each),
-// the first ONE_PAGE_EXPERIENCE experience entries, and no education bullets or coursework.
+// the first ONE_PAGE_EXPERIENCE experience entries without bullets, and no education bullets.
 const ONE_PAGE_PROJECTS = 3;
 const ONE_PAGE_HIGHLIGHTS = 2;
 const ONE_PAGE_EXPERIENCE = 1;
@@ -16,6 +16,12 @@ const ONE_PAGE_EXPERIENCE = 1;
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.cv)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+// Kernel work, shown as one entry next to the CTF result.
+const kernelCves = kernelPatches.flatMap((k) => (k.cve ? [k.cve] : []));
+const kernelLine = `${kernelPatches.length} bug fixes merged into mainline Linux, mostly in ksmbd, the in-kernel SMB server${
+  kernelCves.length ? `, including ${kernelCves.join(' and ')}` : ''
+}.`;
 
 const site = Astro.site ? Astro.site.host : '';
 const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -81,9 +87,18 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
           </section>
 
           {
-            awards.length > 0 && (
+            (awards.length > 0 || kernelPatches.length > 0) && (
               <section>
-                <h2>Awards</h2>
+                <h2>Security &amp; open source</h2>
+                {kernelPatches.length > 0 && (
+                  <div class="entry">
+                    <div class="entry-head">
+                      <h3>Linux kernel contributor</h3>
+                      <span class="period">{kernelPatches.at(-1)!.date.slice(0, 4)}</span>
+                    </div>
+                    <p class="award-line">{kernelLine}</p>
+                  </div>
+                )}
                 {awards.map((a) => (
                   <div class="entry">
                     <div class="entry-head">
@@ -132,7 +147,7 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
                   </div>
                   <p class="org">{e.org}</p>
                   {e.details.length > 0 && (
-                    <ul>
+                    <ul class="extra">
                       {e.details.map((d) => (
                         <li>{d}</li>
                       ))}
@@ -172,17 +187,6 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
             )
           }
 
-          <section class="extra">
-            <h2>Selected coursework</h2>
-            <ul class="plain coursework">
-              {coursework.map((c) => (
-                <li>
-                  <strong>{c.course}</strong> <span class="muted-print">· {c.detail}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
           <section>
             <h2>Languages</h2>
             <ul class="plain">
@@ -194,11 +198,6 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
                 ))
               }
             </ul>
-          </section>
-
-          <section>
-            <h2>Interests</h2>
-            <p>{interests.join(', ')}</p>
           </section>
         </aside>
       </div>

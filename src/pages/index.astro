@@ -4,22 +4,16 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
-import { profile, about, goals, experience, education, coursework, awards, skills, languages, interests, features } from '../data/cv';
+import { profile, features } from '../data/cv';
 import { photos } from '../data/photos';
 import { profilePhoto } from '../data/profilePhoto';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
-const more = projects.filter((p) => !p.data.featured);
 
 const [roleFirst, ...roleRest] = profile.role.split(' ');
 const roleLast = roleRest.pop();
 const roleMiddle = [roleFirst, ...roleRest].join(' ');
-
-const timeline = [
-  { heading: 'Experience', items: experience },
-  { heading: 'Education', items: education },
-];
 ---
 
 <Base>
@@ -43,143 +37,14 @@ const timeline = [
     }
   </section>
 
-  <section id="projects" class="section container">
-    <h2 class="section-title">Projects</h2>
+  <section id="selected-projects" class="section container">
+    <h2 class="section-title">Selected projects</h2>
     <div class="project-grid">
-      {featured.map((project) => <ProjectCard project={project} />)}
+      {featured.slice(0, 3).map((project) => <ProjectCard project={project} />)}
     </div>
-
-    {
-      more.length > 0 && (
-        <div class="more-projects">
-          <h3 class="timeline-heading">Software & side projects</h3>
-          <ul>
-            {more.map((p) => (
-              <li>
-                <a href={`/projects/${p.id}`}>
-                  <span class="more-title">{p.data.title}</span>
-                  <span class="more-summary">{p.data.summary}</span>
-                  <span class="more-meta">{[p.data.year, p.data.tags.slice(0, 3).join(' · ')].filter(Boolean).join('  ·  ')}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-  </section>
-
-  <section id="about" class="section container">
-    <h2 class="section-title">About</h2>
-
-    <div class="about-grid">
-      <div class="bio">
-        {about.map((p) => <p>{p}</p>)}
-      </div>
-
-      <div class="goals">
-        <span class="eyebrow">Goals</span>
-        <ol>
-          {
-            goals.map((goal, i) => (
-              <li>
-                <span class="num">{String(i + 1).padStart(2, '0')}</span>
-                <span>{goal}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </div>
-
-    {
-      awards.length > 0 && (
-        <div class="awards">
-          <h3 class="timeline-heading">Awards</h3>
-          <ul>
-            {awards.map((a) => (
-              <li>
-                <p class="period">{a.date}</p>
-                <h4>
-                  {a.title} <span class="award-event">· {a.event}</span>
-                </h4>
-                <p class="award-detail">{a.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-
-    <div class="timeline-grid">
-      {
-        timeline.map(({ heading, items }) => (
-          <div>
-            <h3 class="timeline-heading">{heading}</h3>
-            <ol class="timeline">
-              {items.map((item) => (
-                <li>
-                  {item.period && <p class="period">{item.period}</p>}
-                  <h4>{item.title}</h4>
-                  <p class="org">{item.org}</p>
-                  {item.details.length > 0 && (
-                    <ul>
-                      {item.details.map((d) => (
-                        <li>{d}</li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))
-      }
-    </div>
-
-    <div class="coursework">
-      <h3 class="timeline-heading">Selected coursework</h3>
-      <ul>
-        {
-          coursework.map((c) => (
-            <li>
-              <h4>{c.course}</h4>
-              <p>{c.detail}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="skills" class="section container">
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-grid">
-      {
-        skills.map((s) => (
-          <div class="skill-group">
-            <h3>{s.group}</h3>
-            <ul class="tags">
-              {s.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <ul class="tags">
-          {languages.map((l) => <li>{l.name} ({l.level.toLowerCase()})</li>)}
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Interests</h3>
-        <ul class="tags">
-          {interests.map((i) => <li>{i}</li>)}
-        </ul>
-      </div>
-    </div>
+    <a class="more-link" href="/projects">
+      See all projects <Icon name="arrow" size={20} />
+    </a>
   </section>
 
   {
@@ -195,7 +60,7 @@ const timeline = [
             ))}
           </div>
         ) : (
-          <p class="muted">Some photos are coming soon.</p>
+          <p class="muted">I'm still curating my gallery, so photos are on the way.</p>
         )}
         <a class="more-link" href="/photography">
           See the gallery <Icon name="arrow" size={20} />
@@ -203,13 +68,6 @@ const timeline = [
       </section>
     )
   }
-
-  <section id="contact" class="section container contact">
-    <h2 class="section-title">Contact</h2>
-    <p class="contact-lead">Want to chat about a project, a role or anything else? Send me an email o/</p>
-    <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-    <p class="muted contact-loc">Based in {profile.location}</p>
-  </section>
 </Base>
 
 <style>
@@ -309,265 +167,6 @@ const timeline = [
     }
   }
 
-  .more-projects {
-    margin-top: clamp(72px, 7vw, 120px);
-  }
-
-  .more-projects ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .more-projects a {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.7fr) minmax(0, 0.7fr);
-    gap: 8px 32px;
-    align-items: baseline;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-  }
-
-  /* Slide the text on hover with a transform, so the row never reflows or wraps differently. */
-  .more-title,
-  .more-summary {
-    transition: transform 0.25s ease, color 0.2s;
-  }
-
-  .more-projects a:hover .more-title,
-  .more-projects a:hover .more-summary {
-    transform: translateX(12px);
-  }
-
-  .more-projects a:hover .more-title {
-    color: var(--accent);
-  }
-
-  .more-title {
-    font-size: 20px;
-  }
-
-  .more-summary {
-    color: var(--text-muted);
-    font-size: 16px;
-  }
-
-  .more-meta {
-    color: var(--text-dim);
-    font-size: 14px;
-    text-align: right;
-  }
-
-  @media (max-width: 860px) {
-    .more-projects a {
-      grid-template-columns: 1fr;
-    }
-
-    .more-meta {
-      text-align: left;
-    }
-  }
-
-  .coursework {
-    margin-top: clamp(56px, 6vw, 96px);
-  }
-
-  .coursework ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-
-  .coursework li {
-    background: var(--bg);
-    padding: 24px;
-    border-top: 2px solid var(--accent);
-  }
-
-  .coursework h4 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 500;
-  }
-
-  .coursework p {
-    margin-top: 6px;
-    color: var(--text-muted);
-    font-size: 16px;
-  }
-
-  /* About */
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 120px);
-  }
-
-  .bio p {
-    font-size: clamp(20px, 1.3vw, 24px);
-    font-weight: 300;
-    line-height: 1.55;
-  }
-
-  .bio p + p {
-    margin-top: 1em;
-    color: var(--text-muted);
-  }
-
-  .goals ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .goals li {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    align-items: baseline;
-    padding-block: 14px;
-    border-top: 1px solid var(--line);
-    color: var(--text-muted);
-  }
-
-  .goals li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .goals .num {
-    color: var(--accent);
-    font-size: 22px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .awards {
-    margin-top: clamp(56px, 6vw, 96px);
-  }
-
-  .awards ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 16px;
-  }
-
-  .awards li {
-    padding: 24px 28px;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .awards h4 {
-    margin: 0;
-    font-size: clamp(20px, 1.5vw, 24px);
-    font-weight: 500;
-  }
-
-  .award-event {
-    font-weight: 300;
-    color: var(--text-muted);
-  }
-
-  .award-detail {
-    margin-top: 8px;
-    color: var(--text-muted);
-    max-width: 90ch;
-  }
-
-  .timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(40px, 6vw, 120px);
-    margin-top: clamp(56px, 6vw, 96px);
-  }
-
-  .timeline-heading {
-    font-size: 24px;
-    font-weight: 400;
-    margin-bottom: 28px;
-  }
-
-  .timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-left: 1px solid var(--line);
-  }
-
-  .timeline > li {
-    position: relative;
-    padding: 0 0 36px 28px;
-  }
-
-  .timeline > li:last-child {
-    padding-bottom: 0;
-  }
-
-  .timeline > li::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 8px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .period {
-    font-size: 14px;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  .timeline h4 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .org {
-    color: var(--text-muted);
-  }
-
-  .timeline ul {
-    margin: 10px 0 0;
-    padding-left: 1.1em;
-    color: var(--text-muted);
-    font-size: 16px;
-  }
-
-  @media (max-width: 860px) {
-    .about-grid,
-    .timeline-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Skills */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 40px var(--gap);
-  }
-
-  .skill-group h3 {
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 14px;
-  }
-
   /* Photography teaser */
   .photo-strip {
     display: grid;
@@ -616,32 +215,4 @@ const timeline = [
     transform: translateX(4px);
   }
 
-  /* Contact */
-  .contact-lead {
-    font-size: clamp(22px, 1.6vw, 28px);
-    font-weight: 300;
-  }
-
-  .contact-email {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: clamp(22px, 1rem + 2.6vw, 56px);
-    font-weight: 500;
-    color: var(--accent);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s ease;
-  }
-
-  .contact-email:hover {
-    background-size: 100% 2px;
-  }
-
-  .contact-loc {
-    margin-top: 16px;
-  }
 </style>

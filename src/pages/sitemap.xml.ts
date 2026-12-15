@@ -8,10 +8,13 @@ export const GET: APIRoute = async ({ site }) => {
   // Trailing slashes match how GitHub Pages serves the built directories (and the canonical links).
   const paths = [
     '/',
+    '/projects/',
     '/cv/',
     '/tools/',
     '/security/',
+    '/about/',
     '/photography/',
+    '/contact/',
     ...projects.map((p) => `/projects/${p.id}/`),
     ...writeups.map((w) => `/security/${w.id}/`),
   ];

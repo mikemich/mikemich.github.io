@@ -3,17 +3,16 @@ import logo from '../assets/logo.svg?raw';
 import Icon from './Icon.astro';
 import { features } from '../data/cv';
 
-type Props = { current?: 'projects' | 'tools' | 'security' | 'photography' | 'cv' };
+type Props = { current?: 'projects' | 'tools' | 'security' | 'about' | 'photography' | 'contact' | 'cv' };
 const { current } = Astro.props;
 
 const nav = [
-  { id: 'projects', label: 'Projects', href: '/#projects' },
+  { id: 'projects', label: 'Projects', href: '/projects' },
   ...(features.tools ? [{ id: 'tools', label: 'Tools', href: '/tools' }] : []),
   ...(features.security ? [{ id: 'security', label: 'Security', href: '/security' }] : []),
-  { id: 'about', label: 'About', href: '/#about' },
+  { id: 'about', label: 'About', href: '/about' },
   ...(features.photography ? [{ id: 'photography', label: 'Photo', href: '/photography' }] : []),
-  { id: 'skills', label: 'Skills', href: '/#skills' },
-  { id: 'contact', label: 'Contact', href: '/#contact' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
   { id: 'cv', label: 'CV', href: '/cv' },
 ];
 ---
@@ -34,7 +33,7 @@ const nav = [
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} data-section={item.id} aria-current={current === item.id ? 'page' : undefined}>
+            <a href={item.href} aria-current={current === item.id ? 'page' : undefined}>
               {item.label}
             </a>
           </li>
@@ -179,24 +178,4 @@ const nav = [
       toggle?.setAttribute('aria-expanded', 'false');
     }),
   );
-
-  // On the homepage, underline the nav item for the section in view.
-  const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>('.site-nav a[data-section]')].map((a) => [a.dataset.section, a]),
-  );
-  const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')].filter((s) => links.has(s.id));
-
-  if (sections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          links.forEach((a) => a.removeAttribute('aria-current'));
-          links.get(entry.target.id)?.setAttribute('aria-current', 'true');
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    sections.forEach((s) => observer.observe(s));
-  }
 </script>

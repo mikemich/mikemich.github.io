@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/cv';
+---
+
+<Base title="Contact" description="How to get in touch with Michalis Michalopoulos." current="contact">
+  <section class="container page contact">
+    <h1>Contact</h1>
+    <p class="contact-lead">Want to chat about a project, a role or anything else? Send me an email o/</p>
+    <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <p class="muted contact-loc">Based in {profile.location}</p>
+
+    {
+      profile.pgp.fingerprint && (
+        <div class="pgp">
+          <h2 class="pgp-title">PGP</h2>
+          <p class="muted">If you'd rather write encrypted, here's my public key.</p>
+          <p class="fingerprint">
+            {profile.pgp.fingerprint.replace(/\s+/g, '').toUpperCase().match(/.{1,4}/g)!.join(' ')}
+          </p>
+          <a class="pgp-link" href={profile.pgp.file} download>
+            Download public key
+          </a>
+        </div>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(48px, 6vw, 120px);
+    min-height: 50vh;
+  }
+
+  h1 {
+    font-size: clamp(40px, 1.5rem + 3vw, 72px);
+    font-weight: 300;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  /* Contact */
+  .contact-lead {
+    font-size: clamp(22px, 1.6vw, 28px);
+    font-weight: 300;
+  }
+
+  .contact-email {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: clamp(22px, 1rem + 2.6vw, 56px);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+
+  .contact-email:hover {
+    background-size: 100% 2px;
+  }
+
+  .contact-loc {
+    margin-top: 16px;
+  }
+  .pgp {
+    margin-top: clamp(48px, 5vw, 80px);
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 60ch;
+  }
+
+  .pgp-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .fingerprint {
+    margin-top: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .pgp-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--accent);
+  }
+</style>
