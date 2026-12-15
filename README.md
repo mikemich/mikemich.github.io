@@ -3,7 +3,7 @@
 Personal website and CV for Michalis Michalopoulos: projects, tools, security writeups, photography and a
 printable CV. Built with [Astro](https://astro.build) from the "Personal Website" Figma design.
 
-Live at **https://mikemich.github.io/**. Every push to `main` rebuilds and deploys the site with
+Live at **https://michalopoulos.dev/**. Every push to `main` rebuilds and deploys the site with
 GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Run it

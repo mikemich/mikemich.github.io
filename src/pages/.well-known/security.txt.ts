@@ -3,7 +3,7 @@ import { profile } from '../../data/cv';
 
 // RFC 9116 security.txt. The URLs come from `site` in astro.config.mjs, so they follow a domain change.
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL('https://mikemich.github.io');
+  const base = site ?? new URL('https://michalopoulos.dev');
   const lines = [
     `Contact: mailto:${profile.email}`,
     `Expires: ${profile.securityTxt.expires}`,
