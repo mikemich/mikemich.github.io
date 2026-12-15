@@ -1,6 +1,15 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/cv';
+
+// The armored key is read from public/ at build time, so the page and the download never drift apart.
+const pgpKey = profile.pgp.fingerprint
+  ? fs.readFileSync(path.join(process.cwd(), 'public', profile.pgp.file), 'utf8').trim()
+  : '';
+const keyUrl = new URL(profile.pgp.file, Astro.site ?? Astro.url).href;
+const importCommand = `curl -sL ${keyUrl} | gpg --import`;
 ---
 
 <Base title="Contact" description="How to get in touch with Michalis Michalopoulos." current="contact">
@@ -11,13 +20,27 @@ import { profile } from '../data/cv';
     <p class="muted contact-loc">Based in {profile.location}</p>
 
     {
-      profile.pgp.fingerprint && (
+      pgpKey && (
         <div class="pgp">
           <h2 class="pgp-title">PGP</h2>
           <p class="muted">If you'd rather write encrypted, here's my public key.</p>
           <p class="fingerprint">
             {profile.pgp.fingerprint.replace(/\s+/g, '').toUpperCase().match(/.{1,4}/g)!.join(' ')}
           </p>
+
+          <div class="copy-row">
+            <code class="cmd">{importCommand}</code>
+            <button type="button" class="copy" data-copy={importCommand}>Copy</button>
+          </div>
+
+          <details class="key">
+            <summary>Show public key</summary>
+            <div class="key-box">
+              <button type="button" class="copy" data-copy={pgpKey}>Copy</button>
+              <pre><code>{pgpKey}</code></pre>
+            </div>
+          </details>
+
           <a class="pgp-link" href={profile.pgp.file} download>
             Download public key
           </a>
@@ -26,6 +49,22 @@ import { profile } from '../data/cv';
     }
   </section>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pgp .copy').forEach((button) =>
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Press ⌘C' : 'Press Ctrl+C';
+        const code = button.parentElement?.querySelector('code');
+        if (code) window.getSelection()?.selectAllChildren(code);
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    }),
+  );
+</script>
 
 <style>
   .page {
@@ -67,11 +106,12 @@ import { profile } from '../data/cv';
   .contact-loc {
     margin-top: 16px;
   }
+
   .pgp {
     margin-top: clamp(48px, 5vw, 80px);
     padding-top: 32px;
     border-top: 1px solid var(--line);
-    max-width: 60ch;
+    max-width: 720px;
   }
 
   .pgp-title {
@@ -80,12 +120,89 @@ import { profile } from '../data/cv';
     margin-bottom: 8px;
   }
 
+  .fingerprint,
+  .cmd,
+  .key pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
   .fingerprint {
     margin-top: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 17px;
     letter-spacing: 0.04em;
     overflow-wrap: anywhere;
+  }
+
+  .copy-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 10px 10px 10px 16px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .cmd {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .copy {
+    flex: none;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--accent);
+  }
+
+  .key {
+    margin-top: 16px;
+  }
+
+  .key summary {
+    cursor: pointer;
+    color: var(--text-muted);
+    width: fit-content;
+  }
+
+  .key summary:hover {
+    color: var(--text);
+  }
+
+  .key-box {
+    position: relative;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .key-box .copy {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--bg);
+  }
+
+  .key pre {
+    margin: 0;
+    padding: 16px;
+    max-height: 360px;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
   }
 
   .pgp-link {
