@@ -180,7 +180,7 @@ export const interests = ['Photography', 'Music (bass guitar)', 'Electronics & c
 // The Security page (/security). Writeups are Markdown files in src/content/writeups.
 export const security = {
   intro:
-    "I got into security through Capture The Flag events, and I practise on Hack The Box and TryHackMe. I also build defensive tools, like Spectre, which watches network traffic passively, and fix bugs in the Linux kernel. Here you'll find my CTF results, kernel patches, security projects and writeups of challenges I've solved.",
+    "I got into security through Capture The Flag events, and I practise on Hack The Box and TryHackMe. I also build defensive tools, like Spectre, which watches network traffic passively, and fix bugs in the Linux kernel. Here you'll find my writeups, CTF results, kernel patches and security projects.",
   // Training platforms. Add your public profile URL to link it; leave '' to show the name only.
   platforms: [
     { name: 'Hack The Box', href: '' },
