@@ -233,11 +233,17 @@ const securitySkills = skills.find((s) => s.group === 'Security')?.items ?? [];
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
-    transition: padding 0.25s ease;
   }
 
-  .writeups a:hover {
-    padding-left: 12px;
+  /* Slide the text on hover with a transform, so the row never reflows or wraps differently. */
+  .writeups .w-date,
+  .writeups .w-main {
+    transition: transform 0.25s ease;
+  }
+
+  .writeups a:hover .w-date,
+  .writeups a:hover .w-main {
+    transform: translateX(12px);
   }
 
   .writeups a:hover .w-title {

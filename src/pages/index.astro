@@ -328,11 +328,17 @@ const timeline = [
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
-    transition: padding 0.25s ease, color 0.2s;
   }
 
-  .more-projects a:hover {
-    padding-left: 12px;
+  /* Slide the text on hover with a transform, so the row never reflows or wraps differently. */
+  .more-title,
+  .more-summary {
+    transition: transform 0.25s ease, color 0.2s;
+  }
+
+  .more-projects a:hover .more-title,
+  .more-projects a:hover .more-summary {
+    transform: translateX(12px);
   }
 
   .more-projects a:hover .more-title {
@@ -341,7 +347,6 @@ const timeline = [
 
   .more-title {
     font-size: 20px;
-    transition: color 0.2s;
   }
 
   .more-summary {
