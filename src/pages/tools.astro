@@ -2,7 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { toolGroups } from '../data/cv';
+import { toolGroups, features } from '../data/cv';
+
+// While the Tools section is switched off, send old links to the Projects page.
+if (!features.tools) return Astro.redirect('/projects');
 
 // Every project with a `tool:` group in its frontmatter, grouped in the order set in cv.ts.
 const tools = (await getCollection('projects', ({ data }) => !data.draft && !!data.tool)).sort(

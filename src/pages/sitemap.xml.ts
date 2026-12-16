@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { features } from '../data/cv';
 
 // A small hand-written sitemap, so search engines find every project page.
 export const GET: APIRoute = async ({ site }) => {
@@ -10,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/',
     '/projects/',
     '/cv/',
-    '/tools/',
+    ...(features.tools ? ['/tools/'] : []),
     '/security/',
     '/about/',
     '/photography/',

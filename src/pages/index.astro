@@ -4,12 +4,38 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
-import { profile, features } from '../data/cv';
+import { profile, features, kernelPatches, awards } from '../data/cv';
 import { photos } from '../data/photos';
 import { profilePhoto } from '../data/profilePhoto';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
+
+// Security highlights: the CVE (linking to its writeup), the kernel patch count and the best CTF result.
+const writeups = await getCollection('writeups', ({ data }) => !data.draft);
+const cvePatch = kernelPatches.find((p) => p.cve);
+const cveWriteup = cvePatch && writeups.find((w) => w.data.title.includes(cvePatch.cve!));
+const ctf = awards.find((a) => a.ctf);
+const highlights = [
+  cvePatch && {
+    big: cvePatch.cve!,
+    text: 'A session takeover bug in ksmbd, the Linux kernel\'s SMB server. I found it and fixed it.',
+    href: cveWriteup ? `/security/${cveWriteup.id}` : cvePatch.href,
+    link: cveWriteup ? 'Read the writeup' : 'See the fix',
+  },
+  kernelPatches.length > 0 && {
+    big: String(kernelPatches.length),
+    text: 'bug fixes merged into mainline Linux, mostly in ksmbd.',
+    href: '/security#kernel',
+    link: 'See the patches',
+  },
+  ctf && {
+    big: ctf.title.split(' ')[0],
+    text: `${ctf.title.split(', ').slice(1).join(', ')} at ${ctf.event}, with my team.`,
+    href: '/security#ctf-results',
+    link: 'CTF results',
+  },
+].filter((h): h is { big: string; text: string; href: string; link: string } => Boolean(h));
 
 const [roleFirst, ...roleRest] = profile.role.split(' ');
 const roleLast = roleRest.pop();
@@ -48,6 +74,30 @@ const roleMiddle = [roleFirst, ...roleRest].join(' ');
   </section>
 
   {
+    features.security && highlights.length > 0 && (
+      <section id="security" class="section container">
+        <h2 class="section-title">Security</h2>
+        <ul class="highlights">
+          {highlights.map((h) => (
+            <li>
+              <a href={h.href}>
+                <span class="hl-big">{h.big}</span>
+                <span class="hl-text">{h.text}</span>
+                <span class="hl-link">
+                  {h.link} <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="more-link" href="/security">
+          See the security page <Icon name="arrow" size={20} />
+        </a>
+      </section>
+    )
+  }
+
+  {
     features.photography && (
       <section id="photography" class="section container">
         <h2 class="section-title">Photography</h2>
@@ -55,7 +105,7 @@ const roleMiddle = [roleFirst, ...roleRest].join(' ');
           <div class="photo-strip">
             {photos.slice(0, 4).map((photo) => (
               <a href="/photography" class="photo-thumb">
-                <Image src={photo.src} alt={photo.caption} widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" />
+                <Image src={photo.src} alt={photo.caption} widths={[400, 600, 800]} sizes="(max-width: 700px) 50vw, 25vw" quality={70} />
               </a>
             ))}
           </div>
@@ -164,6 +214,72 @@ const roleMiddle = [roleFirst, ...roleRest].join(' ');
   @media (max-width: 700px) {
     .project-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* Security highlights */
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .highlights a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .highlights a:hover {
+    border-top-color: var(--accent);
+  }
+
+  .hl-big {
+    /* Sized so a CVE ID fits on one line in a third of the page. */
+    font-size: clamp(26px, 2.4vw, 40px);
+    white-space: nowrap;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+
+  .hl-text {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 36ch;
+  }
+
+  .hl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .hl-link :global(svg) {
+    transition: transform 0.2s;
+  }
+
+  .highlights a:hover .hl-link :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 860px) {
+    .highlights {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
   }
 

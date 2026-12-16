@@ -43,11 +43,12 @@ export const about = [
   "Outside of uni I build little tools for myself, design circuits like amplifiers, power supplies and sensors, keep a few servers running at home and take a lot of photos. I speak English and Greek.",
 ];
 
+// "Right now" on the About page: what you're doing these days. Keep it concrete, and update it now and then.
 export const goals = [
-  'Finish my BSc in Electrical Engineering – Automotive Technology at TU/e.',
-  'Keep learning across power electronics, embedded systems, software and security.',
-  'Start working in the engineering industry and keep learning on the job.',
-  'Try both technical and management roles.',
+  'Finishing my BSc in Electrical Engineering – Automotive Technology at TU/e.',
+  'Fixing bugs in the Linux kernel, mostly in ksmbd, its SMB server.',
+  'Playing CTFs with my team and practising on Hack The Box.',
+  'Next: my first engineering job, where I want to try both technical and management work.',
 ];
 
 export type TimelineItem = {
@@ -289,5 +290,7 @@ export const toolGroups = [
 export const features = {
   photography: true,
   security: true,
-  tools: true,
+  // Off until the first tool that runs on the site itself. The tools are listed on /projects meanwhile,
+  // and /tools redirects there.
+  tools: false,
 };

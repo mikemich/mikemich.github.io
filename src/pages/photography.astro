@@ -3,11 +3,13 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { photos } from '../data/photos';
 
-// A larger version of each photo for the full-screen viewer.
+// A larger version of each photo for the full-screen viewer. 2000px covers most screens; quality 78 keeps it sharp
+// at a fraction of the file size.
 const items = await Promise.all(
   photos.map(async (photo) => ({
     ...photo,
-    full: (await getImage({ src: photo.src, width: Math.min(photo.src.width, 2400), format: 'webp' })).src,
+    full: (await getImage({ src: photo.src, width: Math.min(photo.src.width, 2000), format: 'webp', quality: 78 }))
+      .src,
   })),
 );
 ---
@@ -26,8 +28,9 @@ const items = await Promise.all(
                 <Image
                   src={photo.src}
                   alt={photo.caption || `Photo ${i + 1}`}
-                  widths={[480, 800, 1200]}
+                  widths={[480, 720, 960, 1200]}
                   sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  quality={70}
                 />
               </button>
               {photo.caption && <p class="caption">{photo.caption}</p>}
