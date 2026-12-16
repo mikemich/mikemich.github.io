@@ -37,8 +37,9 @@ export const profile = {
 };
 
 // Short, neutral summary for the printable CV (/cv). Keep this one plain: no smileys.
+// The last sentence says what you're looking for: adjust it per application if needed.
 export const summary =
-  'Electrical Engineering student specialising in automotive technology. I work on both hardware and software, from STM32 power-converter firmware to CAN bus tooling in Rust. On the security side I compete in Capture The Flag events and fix bugs in the Linux kernel. I like understanding how a whole system works and checking what I build against real measurements.';
+  'Electrical Engineering student specialising in automotive technology, working on both hardware and software: STM32 power-converter firmware, CAN bus tooling in Rust, and bug fixes in the Linux kernel, including a CVE. Looking for a first role in automotive embedded systems or power electronics, with room to grow into project leadership.';
 
 // The About section on the homepage. This is the casual version, in my own words.
 export const about = [
@@ -68,16 +69,15 @@ export const experience: TimelineItem[] = [
     org: 'Self-employed',
     period: '2018 – 2022',
     details: [
-      'Designed and built websites and web apps for small companies and acquaintances.',
-      'Built a Flask dashboard of Greek COVID-19 statistics and a clothing-listings marketplace.',
-      'Created graphic design work for clients alongside the web projects.',
+      'Websites, web apps and graphic design for small companies, including a Flask dashboard of Greek COVID-19 statistics and a clothing-listings marketplace.',
     ],
   },
   {
     title: 'Administration & Logistics',
     org: 'Family business',
     period: '2018 – present', // TODO: confirm the end date
-    details: ['Supported day-to-day administration and logistics of the family business.'],
+    // TODO: one concrete line about what you did here (e.g. what you handled or improved), or leave it empty.
+    details: [],
   },
 ];
 
@@ -85,7 +85,8 @@ export const education: TimelineItem[] = [
   {
     title: 'BSc Electrical Engineering – Automotive Technology',
     org: 'Eindhoven University of Technology (TU/e), Eindhoven',
-    period: 'Sep 2022 – present',
+    period: 'Sep 2022 – present', // TODO: your graduation date, e.g. 'Sep 2022 – Jul 2027 (expected)'
+    // TODO: add your grade average as a detail line if it's 7.5 or higher.
     details: [
       'Design- and challenge-based projects: small-scale EV efficiency (2022), Venus exploration robots (2023), a thermal therapy device (2023), automated luggage sorting (2024) and STM32 buck-converter control (2025).',
     ],
@@ -95,8 +96,7 @@ export const education: TimelineItem[] = [
     org: 'Pierce – The American College of Greece, Athens',
     period: '2019 – 2022',
     details: [
-      'Focus on Physics, Chemistry and Mathematics.',
-      'School robotics club: represented the school at the Panhellenic Robotics Competition, and designed a robotic hand (CAD, electronics and C++ control software).',
+      'Physics, Chemistry and Mathematics. Robotics club: Panhellenic Robotics Competition, and a robotic hand (CAD, electronics, C++).',
     ],
   },
 ];
@@ -151,6 +151,7 @@ export const coursework: { course: string; detail: string }[] = [
   },
 ];
 
+// Kept to what matters for an engineering role; the long tail of apps and frameworks is left out on purpose.
 export const skills: { group: string; items: string[] }[] = [
   {
     group: 'Power electronics & control',
@@ -162,33 +163,37 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: 'Embedded & automotive',
-    items: ['STM32 (HAL, CubeMX)', 'Arduino', 'Raspberry Pi', 'ESP-NOW', 'CAN bus', 'SocketCAN', 'DBC', 'PWM / ADC / interrupts'],
+    items: ['STM32 (HAL, CubeMX)', 'CAN bus, SocketCAN, DBC', 'ADC, timers & interrupts', 'Arduino', 'Raspberry Pi', 'ESP-NOW'],
   },
   {
     group: 'Programming',
-    items: ['C', 'C++', 'Python', 'Rust', 'Go', 'TypeScript / JavaScript', 'Swift', 'Bash', 'x86 & RISC-V assembly'],
+    items: ['C', 'C++', 'Python', 'Rust', 'Go', 'TypeScript', 'Bash', 'x86 & RISC-V assembly'],
   },
   {
-    group: 'Software & web',
-    items: ['React', 'React Native (Expo)', 'SwiftUI', 'Electron', 'Flask', 'PyTorch', 'WebAssembly', 'Docker', 'Git & GitHub Actions', 'Nginx / Apache'],
+    group: 'Tools',
+    items: ['Git & GitHub Actions', 'Docker', 'Fusion 360', 'AutoCAD', '3D printing', 'LaTeX'],
   },
   {
-    group: 'Design & tools',
-    items: ['Fusion 360', 'AutoCAD', '3D printing', 'LaTeX', 'Microsoft Office'],
-  },
-  {
-    group: 'Systems & infrastructure',
-    items: ['Linux (Ubuntu, Arch, Debian, RHEL)', 'Windows Server', 'TrueNAS', 'Unraid', 'Hyper-V', 'Dell iDRAC', 'Networking'],
+    group: 'Systems & networking',
+    items: [
+      'Linux servers (Ubuntu, Debian, Arch, RHEL)',
+      'Windows Server',
+      'Virtualization (Hyper-V)',
+      'NAS (TrueNAS, Unraid)',
+      'Out-of-band management (Dell iDRAC)',
+      'Networking',
+    ],
   },
   {
     group: 'Security',
-    items: ['Capture The Flag (CTF)', 'Ethical hacking', 'Passive network analysis (libpcap)', 'TLS / OS fingerprinting', 'Hack The Box & TryHackMe training'],
+    items: ['Capture The Flag (CTF)', 'Passive network analysis (libpcap)', 'TLS / OS fingerprinting', 'Hack The Box & TryHackMe'],
   },
 ];
 
 export const languages = [
   { name: 'English', level: 'Fluent' },
   { name: 'Greek', level: 'Fluent' },
+  // TODO: Dutch employers look for this. Add it honestly, even if basic, e.g. { name: 'Dutch', level: 'A2, learning' }.
 ];
 
 export const interests = ['Photography', 'Music (bass guitar)', 'Electronics & circuit design', 'Server hardware & homelab'];

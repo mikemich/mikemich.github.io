@@ -86,6 +86,27 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
             }
           </section>
 
+          <section>
+            <h2>Projects</h2>
+            {
+              projects.map((p, i) => (
+                <div class:list={['entry', { extra: i >= ONE_PAGE_PROJECTS }]}>
+                  <div class="entry-head">
+                    <h3>{p.data.title}</h3>
+                    {p.data.year && <span class="period">{p.data.year}</span>}
+                  </div>
+                  {p.data.context && <p class="org">{p.data.context}</p>}
+                  <ul>
+                    {p.data.role && <li class="role-line">{p.data.role}</li>}
+                    {(p.data.highlights.length > 0 ? p.data.highlights.slice(0, 3) : [p.data.summary]).map((h, j) => (
+                      <li class:list={{ extra: j >= (p.data.role ? ONE_PAGE_HIGHLIGHTS - 1 : ONE_PAGE_HIGHLIGHTS) }}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </section>
+
           {
             (awards.length > 0 || kernelPatches.length > 0) && (
               <section>
@@ -114,27 +135,6 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
               </section>
             )
           }
-
-          <section>
-            <h2>Projects</h2>
-            {
-              projects.map((p, i) => (
-                <div class:list={['entry', { extra: i >= ONE_PAGE_PROJECTS }]}>
-                  <div class="entry-head">
-                    <h3>{p.data.title}</h3>
-                    {p.data.year && <span class="period">{p.data.year}</span>}
-                  </div>
-                  {p.data.context && <p class="org">{p.data.context}</p>}
-                  <ul>
-                    {p.data.role && <li class="role-line">{p.data.role}</li>}
-                    {(p.data.highlights.length > 0 ? p.data.highlights.slice(0, 3) : [p.data.summary]).map((h, j) => (
-                      <li class:list={{ extra: j >= (p.data.role ? ONE_PAGE_HIGHLIGHTS - 1 : ONE_PAGE_HIGHLIGHTS) }}>{h}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            }
-          </section>
 
           <section>
             <h2>Experience</h2>
