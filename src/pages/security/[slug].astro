@@ -24,7 +24,6 @@ const toc = headings.filter((h) => h.depth === 2);
 ---
 
 <Base title={title} description={summary} current="security">
-  <div class="progress" aria-hidden="true"></div>
   <article class="container writeup">
     <a class="back" href="/security#writeups"><Icon name="arrow-left" size={20} /> All writeups</a>
 
@@ -131,30 +130,6 @@ const toc = headings.filter((h) => h.depth === 2);
     margin-top: clamp(40px, 4vw, 64px);
   }
 
-  /* Reading progress: a thin ochre bar across the top that fills as you scroll (pure CSS, where supported). */
-  .progress {
-    display: none;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 50;
-      height: 3px;
-      background: var(--nav-hover);
-      transform-origin: left;
-      animation: read linear both;
-      animation-timeline: scroll(root);
-    }
-
-    @keyframes read {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-  }
-
   /* Contents list: only on wide screens, beside the text, following you down the page. */
   .toc {
     display: none;
@@ -219,11 +194,7 @@ const toc = headings.filter((h) => h.depth === 2);
     background: var(--accent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .progress {
-      display: none;
-    }
-  }
+
 
   .next {
     display: block;
