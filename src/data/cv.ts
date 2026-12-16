@@ -10,7 +10,9 @@ export const profile = {
   location: 'Eindhoven, Netherlands',
   tagline:
     "I study Electrical Engineering (Automotive Technology) at TU/e and spend most of my time on power electronics, embedded systems, car software and a bit of security :)",
-  email: 'michail@michalopoulos.dev',
+  // The public address on the site, CV and security.txt. It forwards to Gmail (Cloudflare Email Routing), so if it
+  // attracts spam it can be filtered or swapped without touching michail@, which stays for people you write to directly.
+  email: 'hello@michalopoulos.dev',
   // Shown in the CV header. Dutch recruiters look for both. Leave empty ('') to hide.
   workAuthorization: 'EU citizen, no work permit needed',
   availability: '', // TODO: e.g. 'Available 16–20 h/week from Feb 2027'
