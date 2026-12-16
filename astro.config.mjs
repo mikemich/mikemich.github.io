@@ -12,11 +12,6 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   session: false,
   integrations: [
-    securityHeaders({
-      redirects: [
-        ['/tools', '/projects'],
-        ['/tools/', '/projects'],
-      ],
-    }),
+    securityHeaders(),
   ],
 });

@@ -17,21 +17,21 @@ const cvePatch = kernelPatches.find((p) => p.cve);
 const cveWriteup = cvePatch && writeups.find((w) => w.data.title.includes(cvePatch.cve!));
 const ctf = awards.find((a) => a.ctf);
 const highlights = [
-  cvePatch && {
-    big: cvePatch.cve!,
-    text: 'A session takeover bug in ksmbd, the Linux kernel\'s SMB server. I found it and fixed it.',
-    href: cveWriteup ? `/security/${cveWriteup.id}` : cvePatch.href,
-    link: cveWriteup ? 'Read the writeup' : 'See the fix',
-  },
   kernelPatches.length > 0 && {
-    big: String(kernelPatches.length),
-    text: 'bug fixes merged into mainline Linux, mostly in ksmbd.',
+    big: 'Kernel bug fixes',
+    text: `${kernelPatches.length} small fixes merged into mainline Linux, mostly in ksmbd, its SMB server.`,
     href: '/security#kernel',
     link: 'See the patches',
   },
+  cvePatch && {
+    big: 'A ksmbd writeup',
+    text: `How one of those fixes, a session bug, became ${cvePatch.cve}.`,
+    href: cveWriteup ? `/security/${cveWriteup.id}` : cvePatch.href,
+    link: cveWriteup ? 'Read the writeup' : 'See the fix',
+  },
   ctf && {
-    big: ctf.title.split(' ')[0],
-    text: `${ctf.title.split(', ').slice(1).join(', ')} at ${ctf.event}, with my team.`,
+    big: 'CTFs with my team',
+    text: `We placed ${ctf.title.split(' ')[0]} in the ${ctf.title.split(', ').slice(1).join(', ').replace(/ bracket$/, '')} bracket at ${ctf.event.replace(/^WhiteHats /, '')}.`,
     href: '/security#ctf-results',
     link: 'CTF results',
   },
@@ -48,7 +48,7 @@ const roleMiddle = [roleFirst, ...roleRest].join(' ');
     <h1>
       <span class="thin">Hi, I am </span><span class="name">{profile.name}</span>
       <span class="thin"> and I am an </span>{roleMiddle} <strong>{roleLast}</strong>
-      <span class="thin"> living in {profile.location}</span>
+      <span class="thin"> based in {profile.location}</span>
     </h1>
     <p class="hero-sub">
       {profile.tagline}
@@ -244,12 +244,14 @@ const roleMiddle = [roleFirst, ...roleRest].join(' ');
   }
 
   .hl-big {
-    /* Sized so a CVE ID fits on one line in a third of the page. */
-    font-size: clamp(26px, 2.4vw, 40px);
-    white-space: nowrap;
-    font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-size: clamp(22px, 1.6vw, 28px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .highlights a:hover .hl-big {
     color: var(--accent);
   }
 

@@ -13,6 +13,7 @@ repo: https://github.com/mikemich/canview
 featured: true
 cv: true
 order: 2
+live: /tools/canview/
 tool: Automotive & embedded
 ---
 

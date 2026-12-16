@@ -26,6 +26,8 @@ const projects = defineCollection({
       cover: image().optional(),
       link: z.url().optional(),
       repo: z.url().optional(),
+      // Path of a version that runs on this site, e.g. /tools/canview/. Shows a "Try it" button.
+      live: z.string().optional(),
       // Set to list the project on the Tools page, under this group (e.g. "Security & networking").
       tool: z.string().optional(),
       // Lower numbers show first on the homepage.

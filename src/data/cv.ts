@@ -9,7 +9,7 @@ export const profile = {
   headline: 'Electrical Engineering student · Automotive Technology · TU/e',
   location: 'Eindhoven, Netherlands',
   tagline:
-    "I study Electrical Engineering (Automotive Technology) at TU/e and spend most of my time on power electronics, embedded systems, car software and a bit of security :)",
+    "I study Electrical Engineering (Automotive Technology) at TU/e and spend most of my time on power electronics, embedded systems, and security :)",
   // The public address on the site and in security.txt. It forwards to Gmail (Cloudflare Email Routing), so if it
   // attracts spam it can be filtered or swapped without touching michail@.
   email: 'hello@michalopoulos.dev',
@@ -301,5 +301,5 @@ export const features = {
   security: true,
   // Off until the first tool that runs on the site itself. The tools are listed on /projects meanwhile,
   // and /tools redirects there.
-  tools: false,
+  tools: true,
 };

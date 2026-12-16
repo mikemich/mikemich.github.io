@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/cv';
+
+// The last step of the puzzle that starts in the browser console. The flag is the payload of the 0x5A5 frames,
+// read as ASCII. People who solve it are listed here (only with their OK): add them to `solvers`.
+const solvers: { name: string; date: string }[] = [];
+
+const log = `(1765843212.004120) vcan0 100#2C0E8B0838000000
+(1765843212.006301) vcan0 300#000000000000
+(1765843212.010877) vcan0 5A5#4D4D7B7472347633
+(1765843212.024390) vcan0 100#300E8B0838000000
+(1765843212.031002) vcan0 200#82B1
+(1765843212.040215) vcan0 5A5#6C6C316E675F7731
+(1765843212.044518) vcan0 100#3A0E8C0939000000
+(1765843212.046730) vcan0 300#000000000000
+(1765843212.070664) vcan0 5A5#74683075745F6D30
+(1765843212.084021) vcan0 100#420E8C0939000000
+(1765843212.090447) vcan0 300#000000000000
+(1765843212.100813) vcan0 5A5#76316E677D`;
+---
+
+<Base title="Backstage" description="You found the backstage." noindex>
+  <section class="container page">
+    <p class="kicker">Backstage</p>
+    <h1>You found it.</h1>
+    <p class="intro muted">
+      Last step. Here is a short capture from a car's CAN bus. Most of it is engine and brake traffic, but one ECU is
+      talking in plain text.
+    </p>
+
+    <pre class="log"><code>{log}</code></pre>
+
+    <p class="muted hint">
+      Stuck? The format is <code>(time) interface ID#payload</code>, and the payload is hex. The flag looks like
+      <code>MM&#123;…&#125;</code>.
+    </p>
+
+    <h2>Got the flag?</h2>
+    <p class="muted">
+      Email it to <a href={`mailto:${profile.email}?subject=Flag`}>{profile.email}</a> with the subject "Flag". If you'd
+      like, I'll add your name below.
+    </p>
+
+    <h2>Solved by</h2>
+    {
+      solvers.length ? (
+        <ol class="solvers">
+          {solvers.map((s) => (
+            <li>
+              {s.name} <span class="muted">· {s.date}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="muted">Nobody yet. You could be the first.</p>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(48px, 6vw, 120px);
+    max-width: 900px;
+  }
+
+  .kicker {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(40px, 1.5rem + 3vw, 64px);
+    font-weight: 300;
+  }
+
+  .intro {
+    margin-top: 16px;
+    font-size: 19px;
+    max-width: 60ch;
+  }
+
+  .log {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: #161616;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hint {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  h2 {
+    margin-top: 48px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  h2 + p,
+  .solvers {
+    margin-top: 12px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  code {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.92em;
+  }
+</style>

@@ -1,0 +1,32 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 256 EngineControl: 8 Vector__XXX
+ SG_ EngineRPM : 0|16@1+ (0.25,0) [0|8000] "rpm" Vector__XXX
+ SG_ CoolantTemp : 16|8@1+ (0.75,-40) [-40|130] "degC" Vector__XXX
+ SG_ ThrottlePos : 24|8@1+ (0.392,0) [0|100] "%" Vector__XXX
+ SG_ OilPressure : 32|8@1+ (0.5,0) [0|127] "psi" Vector__XXX
+
+BO_ 512 TransmissionControl: 4 Vector__XXX
+ SG_ GearPosition : 0|4@1+ (1,0) [0|8] "" Vector__XXX
+ SG_ TorqueConverterSlip : 4|12@1+ (0.1,0) [0|400] "rpm" Vector__XXX
+
+BO_ 768 BrakeSystem: 6 Vector__XXX
+ SG_ BrakePressureFront : 0|16@1+ (0.1,0) [0|200] "bar" Vector__XXX
+ SG_ BrakePressureRear : 16|16@1+ (0.1,0) [0|200] "bar" Vector__XXX
+ SG_ ABSActive : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1024 Airbag: 2 Vector__XXX
+ SG_ CrashSeverity : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AirbagDeployed : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 1280 HVAC: 3 Vector__XXX
+ SG_ CabinTemp : 0|8@1+ (0.5,-20) [-20|60] "degC" Vector__XXX
+ SG_ FanSpeed : 8|4@1+ (1,0) [0|10] "" Vector__XXX
+ SG_ ACCompressor : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+

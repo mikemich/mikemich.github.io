@@ -231,3 +231,41 @@ p {
   overflow-x: auto;
   border-radius: 4px;
 }
+
+/* Page transitions: the browser cross-fades between pages on its own (no JavaScript, so every page script keeps
+   working). The header stays put while the content fades out and the new page rises in. Browsers without
+   cross-document view transitions, and anyone who prefers reduced motion, just get a normal page load. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header) {
+    animation: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: 140ms ease-in both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

@@ -34,8 +34,8 @@ const split = (title: string) => {
   <section class="container page">
     <h1>Tools</h1>
     <p class="intro muted">
-      Small tools I built because I needed them. Each one has a page with the details, and a link to the code if
-      it's public.
+      Small tools I built because I needed them. Some run right here in your browser; each one has a page with the
+      details, and a link to the code if it's public.
     </p>
 
     {
@@ -63,6 +63,11 @@ const split = (title: string) => {
                     ))}
                   </ul>
                   <div class="actions">
+                    {tool.data.live && (
+                      <a class="try" href={tool.data.live}>
+                        Try it live <Icon name="arrow" size={18} />
+                      </a>
+                    )}
                     <a href={`/projects/${tool.id}`}>
                       Details <Icon name="arrow" size={18} />
                     </a>
@@ -193,5 +198,17 @@ const split = (title: string) => {
 
   .actions a:hover {
     text-decoration: underline;
+  }
+
+  .actions .try {
+    padding: 6px 14px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .actions .try:hover {
+    text-decoration: none;
+    background: var(--nav-hover);
   }
 </style>

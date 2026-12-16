@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Nothing to see here.
+Disallow: /backstage/
 
 Sitemap: https://michalopoulos.dev/sitemap.xml

@@ -1,0 +1,22 @@
+[package]
+name = "canview-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "canview's DBC decoder and candump parser, compiled to WebAssembly for /tools/canview on the site"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+# Only for canview's DBC module, which uses anyhow::Result.
+anyhow = { version = "1", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

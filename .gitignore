@@ -15,3 +15,6 @@ design-proposal/
 .env*
 !.env.example
 .cloudflare/
+
+# canview-wasm build output
+tools/canview-wasm/target/

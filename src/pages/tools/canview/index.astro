@@ -1,0 +1,637 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+---
+
+<Base
+  title="canview in the browser"
+  description="canview's CAN bus DBC decoder, compiled from Rust to WebAssembly: replay a sample drive or your own candump log."
+  current="tools"
+>
+  <section class="container page">
+    <a class="back" href="/tools"><Icon name="arrow-left" size={18} /> Tools</a>
+    <h1>canview <span class="thin">in the browser</span></h1>
+    <p class="intro muted">
+      This runs canview's DBC decoder, compiled from the <a href="https://github.com/mikemich/canview">Rust source</a> to
+      WebAssembly. The terminal version reads a live SocketCAN bus; here you can replay a recorded drive, run canview's
+      demo generator, or open your own candump log and DBC file. Nothing leaves your browser.
+    </p>
+
+    <div class="term" id="canview" data-state="loading">
+      <div class="bar">
+        <span class="dot"></span>
+        <label>
+          Source
+          <select id="cv-source">
+            <option value="drive">Sample drive (replay)</option>
+            <option value="demo">canview demo generator</option>
+            <option value="files">My own files</option>
+          </select>
+        </label>
+        <button type="button" id="cv-play" aria-pressed="true">Pause</button>
+        <label>
+          Speed
+          <select id="cv-speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+        <span class="status" id="cv-status">Loading…</span>
+      </div>
+
+      <div class="files" id="cv-files" hidden>
+        <label>candump log <input type="file" id="cv-log" accept=".log,.txt" /></label>
+        <label>DBC file (optional) <input type="file" id="cv-dbc" accept=".dbc,.txt" /></label>
+        <span class="hint">Format: <code>(1700000000.123456) can0 1F4#DEADBEEF</code>, as written by <code>candump -l</code>.</span>
+      </div>
+
+      <div class="panes">
+        <section class="pane ids">
+          <h2>IDs <span class="dim">click one to decode it</span></h2>
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Message</th><th class="num">Count</th><th class="num">Hz</th></tr>
+            </thead>
+            <tbody id="cv-ids"></tbody>
+          </table>
+        </section>
+
+        <section class="pane signals">
+          <h2>Signals <span class="dim" id="cv-sel"></span></h2>
+          <ul id="cv-signals"></ul>
+        </section>
+
+        <section class="pane stream">
+          <h2>Frames</h2>
+          <pre id="cv-stream"></pre>
+        </section>
+
+        <section class="pane load">
+          <h2>Bus load <span class="dim">at 500 kbit/s</span></h2>
+          <div class="spark" id="cv-spark" aria-hidden="true"></div>
+          <p id="cv-load" class="loadnum"></p>
+        </section>
+      </div>
+    </div>
+
+    <p class="foot muted">
+      Writing this page turned up a bug in canview: signals with a negative offset, like <code>CoolantTemp (0.75,-40)</code>,
+      were decoded as signed. The fix is one line in the DBC parser.
+    </p>
+  </section>
+</Base>
+
+<script>
+  type Frame = { t: number; id: number; ext: boolean; data: number[] };
+  type Decoded = { name: string; signals: { name: string; value: number | null; unit: string; min: number; max: number }[] };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const root = $('canview');
+  const ui = {
+    source: $<HTMLSelectElement>('cv-source'),
+    play: $<HTMLButtonElement>('cv-play'),
+    speed: $<HTMLSelectElement>('cv-speed'),
+    status: $('cv-status'),
+    files: $('cv-files'),
+    log: $<HTMLInputElement>('cv-log'),
+    dbc: $<HTMLInputElement>('cv-dbc'),
+    ids: $('cv-ids'),
+    sel: $('cv-sel'),
+    signals: $('cv-signals'),
+    stream: $('cv-stream'),
+    spark: $('cv-spark'),
+    load: $('cv-load'),
+  };
+
+  // --- WebAssembly glue: copy text in, call, read the JSON answer back out. ---
+  const bytes = await (await fetch('/tools/canview/canview.wasm')).arrayBuffer();
+  const { instance } = await WebAssembly.instantiate(bytes);
+  const w = instance.exports as any;
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const put = (data: Uint8Array) => {
+    const ptr = w.alloc(data.length);
+    new Uint8Array(w.memory.buffer, ptr, data.length).set(data);
+    return [ptr, data.length] as const;
+  };
+  const out = () => dec.decode(new Uint8Array(w.memory.buffer, w.out_ptr(), w.out_len()));
+  const withInput = <R,>(data: Uint8Array, fn: (p: number, l: number) => R) => {
+    const [p, l] = put(data);
+    try {
+      return fn(p, l);
+    } finally {
+      w.dealloc(p, l);
+    }
+  };
+
+  let names = new Map<number, string>();
+  const loadDbc = (text: string) => {
+    const n = withInput(enc.encode(text), (p, l) => w.load_dbc(p, l));
+    if (n < 0) return false;
+    names = new Map((JSON.parse(out()) as { id: number; name: string }[]).map((m) => [m.id, m.name]));
+    return true;
+  };
+  const loadLog = (text: string): Frame[] => {
+    const n = withInput(enc.encode(text), (p, l) => w.load_log(p, l));
+    const frames: Frame[] = [];
+    for (let i = 0; i < n; i++) {
+      w.log_frame(i);
+      frames.push(JSON.parse(out()));
+    }
+    return frames;
+  };
+  const decode = (id: number, data: number[]): Decoded | null => {
+    const len = withInput(Uint8Array.from(data), (p, l) => w.decode(id, p, l));
+    return len ? JSON.parse(out()) : null;
+  };
+
+  const sampleDbc = await (await fetch('/tools/canview/sample.dbc')).text();
+  const sampleLog = await (await fetch('/tools/canview/drive.log')).text();
+  loadDbc(sampleDbc);
+
+  // --- Playback state ---
+  type Stat = { id: number; ext: boolean; count: number; times: number[]; data: number[] };
+  let frames: Frame[] = [];
+  let mode: 'replay' | 'demo' = 'replay';
+  let cursor = 0;
+  let sim = 0; // simulated seconds since start
+  let demoTick = 0;
+  let demoNext = 0;
+  let playing = true;
+  let selected: number | null = 0x100;
+  let stats = new Map<number, Stat>();
+  let lines: string[] = [];
+  let buckets: number[] = [];
+  let bucketBits = 0;
+  let bucketStart = 0;
+  const BUCKET = 0.25; // seconds per sparkline column
+
+  const hex = (id: number, ext: boolean) => (ext ? id.toString(16).toUpperCase().padStart(8, '0') + 'x' : id.toString(16).toUpperCase().padStart(3, '0'));
+  const bytesHex = (d: number[]) => d.map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+
+  const reset = () => {
+    cursor = 0;
+    sim = 0;
+    demoTick = 0;
+    demoNext = 0;
+    stats = new Map();
+    lines = [];
+    buckets = [];
+    bucketBits = 0;
+    bucketStart = 0;
+  };
+
+  const ingest = (f: Frame, at: number) => {
+    let s = stats.get(f.id);
+    if (!s) stats.set(f.id, (s = { id: f.id, ext: f.ext, count: 0, times: [], data: f.data }));
+    s.count++;
+    s.data = f.data;
+    s.times.push(at);
+    while (s.times.length && s.times[0] < at - 1) s.times.shift();
+    lines.push(`${at.toFixed(3).padStart(8)}  ${hex(f.id, f.ext).padEnd(9)} [${f.data.length}]  ${bytesHex(f.data)}`);
+    if (lines.length > 60) lines.splice(0, lines.length - 60);
+    // Frame size on the wire, ignoring bit stuffing: 47 bits of overhead (67 extended) plus the payload.
+    bucketBits += (f.ext ? 67 : 47) + 8 * f.data.length;
+  };
+
+  const advance = (dt: number) => {
+    sim += dt;
+    if (mode === 'replay') {
+      if (!frames.length) return;
+      const t0 = frames[0].t;
+      while (cursor < frames.length && frames[cursor].t - t0 <= sim) {
+        ingest(frames[cursor], frames[cursor].t - t0);
+        cursor++;
+      }
+      if (cursor >= frames.length) {
+        reset(); // loop the recording
+        return;
+      }
+    } else {
+      while (demoNext <= sim) {
+        w.demo_frame(demoTick++);
+        const f = JSON.parse(out());
+        demoNext += f.delay / 1000;
+        ingest({ t: demoNext, id: f.id, ext: f.ext, data: f.data }, demoNext);
+      }
+    }
+    while (sim - bucketStart >= BUCKET) {
+      buckets.push((bucketBits / (500_000 * BUCKET)) * 100);
+      if (buckets.length > 48) buckets.shift();
+      bucketBits = 0;
+      bucketStart += BUCKET;
+    }
+  };
+
+  // --- Rendering, about 15 times a second ---
+  const BLOCKS = ' ▁▂▃▄▅▆▇█';
+  const render = () => {
+    const rows = [...stats.values()].sort((a, b) => a.id - b.id);
+    ui.ids.replaceChildren(
+      ...rows.map((s) => {
+        const tr = document.createElement('tr');
+        tr.tabIndex = 0;
+        tr.dataset.id = String(s.id);
+        if (s.id === selected) tr.setAttribute('aria-selected', 'true');
+        const hz = s.times.length;
+        const cells = [hex(s.id, s.ext), names.get(s.id) ?? '?', String(s.count), String(hz)];
+        cells.forEach((c, i) => {
+          const td = document.createElement('td');
+          td.textContent = c;
+          if (i >= 2) td.className = 'num';
+          if (i === 1 && !names.has(s.id)) td.className = 'dim';
+          if (i === 3) td.dataset.rate = hz >= 40 ? 'high' : hz >= 10 ? 'mid' : 'low';
+          tr.append(td);
+        });
+        return tr;
+      }),
+    );
+
+    const s = selected !== null ? stats.get(selected) : undefined;
+    const d = s ? decode(s.id, s.data) : null;
+    ui.sel.textContent = s ? `${hex(s.id, s.ext)} ${d?.name ?? '(not in the DBC)'}` : '';
+    ui.signals.replaceChildren(
+      ...(d?.signals ?? []).map((sig) => {
+        const li = document.createElement('li');
+        const v = sig.value ?? 0;
+        const pct = sig.max > sig.min ? Math.max(0, Math.min(1, (v - sig.min) / (sig.max - sig.min))) : 0;
+        const name = document.createElement('span');
+        name.textContent = sig.name;
+        const val = document.createElement('span');
+        val.className = 'val';
+        val.textContent = `${+v.toFixed(2)} ${sig.unit}`.trim();
+        const bar = document.createElement('span');
+        bar.className = 'meter';
+        bar.style.setProperty('--p', String(pct));
+        li.append(name, val, bar);
+        return li;
+      }),
+    );
+
+    ui.stream.textContent = lines.slice(-14).join('\n');
+    const max = Math.max(5, ...buckets);
+    ui.spark.textContent = buckets.map((b) => BLOCKS[Math.min(8, Math.round((b / max) * 8))]).join('');
+    const now = buckets.at(-1) ?? 0;
+    ui.load.textContent = `${now.toFixed(1)} %`;
+    const total = rows.reduce((n, r) => n + r.count, 0);
+    ui.status.textContent = `${total} frames · ${sim.toFixed(1)} s${playing ? '' : ' · paused'}`;
+  };
+
+  let last = performance.now();
+  let lastRender = 0;
+  const loop = (now: number) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (playing) advance(dt * Number(ui.speed.value));
+    if (now - lastRender > 66) {
+      render();
+      lastRender = now;
+    }
+    requestAnimationFrame(loop);
+  };
+
+  // --- Controls ---
+  const start = (src: string) => {
+    reset();
+    ui.files.hidden = src !== 'files';
+    if (src === 'drive') {
+      loadDbc(sampleDbc);
+      frames = loadLog(sampleLog);
+      mode = 'replay';
+      selected = 0x100;
+    } else if (src === 'demo') {
+      loadDbc(sampleDbc);
+      frames = [];
+      mode = 'demo';
+      selected = 0x100;
+    } else {
+      frames = [];
+      mode = 'replay';
+      selected = null;
+      ui.status.textContent = 'Choose a candump log';
+    }
+  };
+
+  ui.source.addEventListener('change', () => start(ui.source.value));
+  ui.play.addEventListener('click', () => {
+    playing = !playing;
+    ui.play.textContent = playing ? 'Pause' : 'Play';
+    ui.play.setAttribute('aria-pressed', String(playing));
+  });
+  const pick = (e: Event) => {
+    const tr = (e.target as HTMLElement).closest('tr');
+    if (tr?.dataset.id) {
+      selected = Number(tr.dataset.id);
+      render();
+    }
+  };
+  ui.ids.addEventListener('click', pick);
+  ui.ids.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') pick(e);
+  });
+  ui.dbc.addEventListener('change', async () => {
+    const file = ui.dbc.files?.[0];
+    if (file && !loadDbc(await file.text())) ui.status.textContent = 'Could not read that DBC file';
+    render();
+  });
+  ui.log.addEventListener('change', async () => {
+    const file = ui.log.files?.[0];
+    if (!file) return;
+    if (!ui.dbc.files?.length) loadDbc(sampleDbc);
+    reset();
+    frames = loadLog(await file.text());
+    selected = frames[0]?.id ?? null;
+    if (!frames.length) ui.status.textContent = 'No candump frames found in that file';
+  });
+
+  start('drive');
+  root.dataset.state = 'ready';
+  requestAnimationFrame(loop);
+</script>
+
+<style>
+  .page {
+    padding-top: clamp(48px, 6vw, 120px);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(40px, 1.5rem + 3vw, 72px);
+    font-weight: 500;
+  }
+
+  .thin {
+    font-weight: 300;
+  }
+
+  .intro {
+    margin-top: 16px;
+    font-size: 19px;
+    max-width: 68ch;
+  }
+
+  .intro a {
+    color: var(--accent);
+  }
+
+  .term {
+    --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    margin-top: clamp(32px, 4vw, 56px);
+    border: 1px solid var(--line);
+    background: #161616;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .term[data-state='loading'] .dot {
+    background: var(--text-dim);
+  }
+
+  .bar label,
+  .files label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+
+  select,
+  button {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  button:hover,
+  select:hover {
+    border-color: var(--accent);
+  }
+
+  .status {
+    margin-left: auto;
+    color: var(--text-dim);
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .files input {
+    font: inherit;
+    color: var(--text-muted);
+  }
+
+  .hint {
+    color: var(--text-dim);
+  }
+
+  .panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .pane {
+    padding: 14px 16px 18px;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .pane:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  .pane h2 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .pane h2 .dim {
+    margin-left: 8px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+
+  .dim,
+  tbody :global(.dim) {
+    color: var(--text-dim);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--text-dim);
+    padding: 2px 8px 6px 0;
+  }
+
+  td,
+  tbody :global(td) {
+    padding: 3px 8px 3px 0;
+    white-space: nowrap;
+  }
+
+  .num,
+  tbody :global(.num) {
+    text-align: right;
+  }
+
+  .files[hidden] {
+    display: none;
+  }
+
+  /* Rows and signals are created by the script, so they need :global() to get these styles. */
+  tbody :global(tr) {
+    cursor: pointer;
+  }
+
+  tbody :global(tr:hover),
+  tbody :global(tr:focus-visible) {
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+  }
+
+  tbody :global(tr[aria-selected='true']) {
+    background: rgba(46, 238, 102, 0.12);
+  }
+
+  tbody :global(td[data-rate='high']) {
+    color: var(--accent);
+  }
+
+  tbody :global(td[data-rate='mid']) {
+    color: var(--nav-hover);
+  }
+
+  .signals ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .signals :global(li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .signals :global(.val) {
+    text-align: right;
+    color: var(--text);
+  }
+
+  .signals :global(.meter) {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: var(--line);
+    position: relative;
+  }
+
+  .signals :global(.meter::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    transform: scaleX(var(--p));
+    background: var(--accent);
+  }
+
+  pre {
+    margin: 0;
+    min-height: 14lh;
+    font: inherit;
+    color: var(--text-muted);
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .spark {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--accent);
+    white-space: pre;
+    overflow: hidden;
+    letter-spacing: -1px;
+    min-height: 1em;
+  }
+
+  .loadnum {
+    margin-top: 8px;
+    font-size: 22px;
+  }
+
+  .foot {
+    margin-top: 24px;
+    font-size: 16px;
+    max-width: 68ch;
+  }
+
+  code {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 800px) {
+    .panes {
+      grid-template-columns: 1fr;
+    }
+
+    .pane:nth-child(odd) {
+      border-right: none;
+    }
+
+    .status {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

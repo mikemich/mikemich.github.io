@@ -7,12 +7,15 @@ import { profile } from '../data/cv';
 
 type Props = {
   title?: string;
+  // Keep this page out of search results (used by the puzzle page).
+  noindex?: boolean;
   description?: string;
   current?: 'projects' | 'tools' | 'security' | 'about' | 'photography' | 'contact' | 'cv';
 };
 
 const {
   title,
+  noindex = false,
   description = `${profile.name} – ${profile.role} based in ${profile.location}. Projects, CV and photography.`,
   current,
 } = Astro.props;
@@ -63,9 +66,11 @@ const person = {
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <!-- Reading the source? There's a small puzzle on this site. Open the console for the first step. -->
     <!-- Background glows from the Figma file (green top-right, blue bottom-left). -->
     <div class="glows" aria-hidden="true">
       <div class="glow glow-green"></div>
@@ -77,6 +82,14 @@ const person = {
       <slot />
     </main>
     <Footer />
+    <script>
+      // The start of the puzzle (see /backstage). Plain text on purpose: there's nothing secret here.
+      console.log(
+        "%cWhere do we go from here?%c\nThere's a small puzzle on this site. The first clue is in this page's response headers.",
+        'color:#2eee66;font-weight:bold',
+        '',
+      );
+    </script>
   </body>
 </html>
 
