@@ -48,7 +48,7 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
           <p class="headline">{profile.headline}</p>
         </div>
         <ul class="contact">
-          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={`mailto:${profile.cvEmail}`}>{profile.cvEmail}</a></li>
           <li>{profile.location}</li>
           {profile.links.github && <li><a href={profile.links.github}>{linkLabel(profile.links.github)}</a></li>}
           {profile.links.linkedin && <li><a href={profile.links.linkedin}>{linkLabel(profile.links.linkedin)}</a></li>}

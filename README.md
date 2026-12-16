@@ -25,7 +25,7 @@ npm run deploy   # deploy by hand without pushing (cf deploy; needs `cf auth log
 
 | What | Where |
 | --- | --- |
-| Name, intro, email, GitHub/LinkedIn links, About page (bio, "Right now" list in `goals`, experience, education, skills) | `src/data/cv.ts` |
+| Name, intro, email (`email` on the site, `cvEmail` on the CV), GitHub/LinkedIn links, About page (bio, "Right now" list in `goals`, experience, education, skills) | `src/data/cv.ts` |
 | PGP key on the Contact page | public key in `public/pgp.asc`, fingerprint in `profile.pgp` in `src/data/cv.ts` |
 | `/.well-known/security.txt` (renew `expires` every year) | `profile.securityTxt` in `src/data/cv.ts` |
 | Linux kernel patches (Security page and CV) | `kernelPatches` in `src/data/cv.ts` |
