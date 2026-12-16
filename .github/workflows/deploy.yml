@@ -1,8 +1,11 @@
-name: Deploy to GitHub Pages
+# The site is hosted on Cloudflare (see cloudflare.config.ts). GitHub Pages only serves github-pages/,
+# a page that forwards old mikemich.github.io links to the same path on michalopoulos.dev.
+name: GitHub Pages redirect
 
 on:
   push:
     branches: [main]
+    paths: [github-pages/**, .github/workflows/deploy.yml]
   workflow_dispatch:
 
 permissions:
@@ -15,22 +18,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v3
-        env:
-          GITHUB_PAGES: '1'
-        with:
-          node-version: 22
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-pages
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -9,8 +9,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // Hosted on Cloudflare. Every page is prerendered at build time, so the site is just static files:
   // no sessions (no KV store) and images resized during the build (no Cloudflare Images).
-  // The GitHub Pages workflow sets GITHUB_PAGES=1 and gets a plain static build in dist/ instead.
-  adapter: process.env.GITHUB_PAGES ? undefined : cloudflare({ imageService: 'compile' }),
+  adapter: cloudflare({ imageService: 'compile' }),
   session: false,
   integrations: [
     securityHeaders({

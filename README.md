@@ -3,22 +3,28 @@
 Personal website and CV for Michalis Michalopoulos: projects, tools, security writeups, photography and a
 printable CV. Built with [Astro](https://astro.build) from the "Personal Website" Figma design.
 
-Live at **https://michalopoulos.dev/**. Every push to `main` rebuilds and deploys the site with
-GitHub Actions (`.github/workflows/deploy.yml`).
+Live at **https://michalopoulos.dev/**, hosted on Cloudflare (Workers static assets, configured in
+`cloudflare.config.ts`). Every build also writes `_headers` (security headers, including a
+Content-Security-Policy that allows the site's inline scripts by hash) and `_redirects`; see
+`integrations/security-headers.mjs`. Don't use inline event handlers such as `onclick=""`: the policy blocks them.
+
+GitHub Pages (`mikemich.github.io`) only serves `github-pages/`, which forwards old links to the same path on
+michalopoulos.dev.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
+npm run build    # build for Cloudflare
+npm run deploy   # build and deploy to Cloudflare (cf deploy; needs `cf auth login`)
 ```
 
 ## Edit the content
 
 | What | Where |
 | --- | --- |
-| Name, intro, email, GitHub/LinkedIn links, About page (bio, "Right now" list in `goals`, experience, education, skills) | `src/data/cv.ts` |
+| Name, intro, email, GitHub/LinkedIn links, About page (bio, "Right now" list in `goals`, the short "Right now" line on the home page in `now`, experience, education, skills) | `src/data/cv.ts` |
 | PGP key on the Contact page | public key in `public/pgp.asc`, fingerprint in `profile.pgp` in `src/data/cv.ts` |
 | `/.well-known/security.txt` (renew `expires` every year) | `profile.securityTxt` in `src/data/cv.ts` |
 | Linux kernel patches (Security page and CV) | `kernelPatches` in `src/data/cv.ts` |
