@@ -229,13 +229,25 @@ const toc = headings.filter((h) => h.depth === 2);
   );
   const sections = [...links.keys()].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
 
+  // After a click in the list, keep the clicked section marked until you scroll yourself: the last sections are
+  // too short to reach the top of the screen, so the scroll position alone would mark the wrong one.
+  let pinned: string | null = null;
+
+  const mark = (id: string | undefined) =>
+    links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+
   const update = () => {
+    if (pinned) return mark(pinned);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     let current = sections[0];
     for (const s of sections) if (s.getBoundingClientRect().top < window.innerHeight * 0.3) current = s;
-    links.forEach((a, id) => (id === current?.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    // At the very bottom the page can't scroll further, so the last section counts as the one you're reading.
+    mark(atBottom ? sections[sections.length - 1]?.id : current?.id);
   };
 
   if (sections.length) {
+    links.forEach((a, id) => a.addEventListener('click', () => ((pinned = id), mark(id))));
+    for (const e of ['wheel', 'touchmove', 'keydown']) addEventListener(e, () => (pinned = null), { passive: true });
     update();
     addEventListener('scroll', update, { passive: true });
   }
