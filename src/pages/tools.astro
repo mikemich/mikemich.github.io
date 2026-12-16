@@ -7,8 +7,9 @@ import { toolGroups, features } from '../data/cv';
 // While the Tools section is switched off, send old links to the Projects page.
 if (!features.tools) return Astro.redirect('/projects');
 
-// Every project with a `tool:` group in its frontmatter, grouped in the order set in cv.ts.
-const tools = (await getCollection('projects', ({ data }) => !data.draft && !!data.tool)).sort(
+// Only tools that run on this site (`live:` in the frontmatter), grouped by `tool:` in the order set in cv.ts.
+// The rest stay on the Projects page.
+const tools = (await getCollection('projects', ({ data }) => !data.draft && !!data.tool && !!data.live)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
@@ -34,8 +35,7 @@ const split = (title: string) => {
   <section class="container page">
     <h1>Tools</h1>
     <p class="intro muted">
-      Small tools I built because I needed them. Some run right here in your browser; each one has a page with the
-      details, and a link to the code if it's public.
+      Small tools I built that run right here in your browser. Click one to open it.
     </p>
 
     {
@@ -51,7 +51,9 @@ const split = (title: string) => {
                 <li class="tool">
                   <div class="tool-head">
                     <h3>
-                      <a href={`/projects/${tool.id}`}>{name}</a>
+                      <a class="open" href={tool.data.live}>
+                        {name} <Icon name="arrow" size={22} />
+                      </a>
                     </h3>
                     {tool.data.tags[0] && <span class="lang">{tool.data.tags[0]}</span>}
                   </div>
@@ -63,14 +65,7 @@ const split = (title: string) => {
                     ))}
                   </ul>
                   <div class="actions">
-                    {tool.data.live && (
-                      <a class="try" href={tool.data.live}>
-                        Try it live <Icon name="arrow" size={18} />
-                      </a>
-                    )}
-                    <a href={`/projects/${tool.id}`}>
-                      Details <Icon name="arrow" size={18} />
-                    </a>
+                    <a href={`/projects/${tool.id}`}>How it works</a>
                     {tool.data.repo && (
                       <a href={tool.data.repo} target="_blank" rel="noopener noreferrer">
                         <Icon name="github" size={18} /> Source
@@ -151,6 +146,7 @@ const split = (title: string) => {
     text-decoration: none;
   }
 
+  .tool:hover h3 a,
   .tool h3 a:hover {
     color: var(--accent);
   }
@@ -200,15 +196,43 @@ const split = (title: string) => {
     text-decoration: underline;
   }
 
-  .actions .try {
-    padding: 6px 14px;
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 500;
+  /* The whole card opens the tool: the title link stretches over it, and the small links sit above. */
+  .tool {
+    position: relative;
+    cursor: pointer;
   }
 
-  .actions .try:hover {
-    text-decoration: none;
-    background: var(--nav-hover);
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .open :global(svg) {
+    transition: transform 0.2s;
+  }
+
+  .tool:hover .open :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .open:focus-visible {
+    outline: none;
+  }
+
+  .tool:has(.open:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .actions a {
+    position: relative;
+    z-index: 1;
   }
 </style>
