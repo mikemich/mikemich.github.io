@@ -51,6 +51,9 @@ export const goals = [
   'Next: my first engineering job, where I want to try both technical and management work.',
 ];
 
+// The short "Right now" line under the intro on the home page: two or three quick phrases, not sentences.
+export const now = ['Finishing my BSc at TU/e', 'Fixing ksmbd bugs in the Linux kernel'];
+
 export type TimelineItem = {
   title: string;
   org: string;
