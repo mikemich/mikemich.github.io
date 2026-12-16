@@ -4,7 +4,8 @@ Personal website and CV for Michalis Michalopoulos: projects, tools, security wr
 printable CV. Built with [Astro](https://astro.build) from the "Personal Website" Figma design.
 
 Live at **https://michalopoulos.dev/**, hosted on Cloudflare (Workers static assets, configured in
-`cloudflare.config.ts`). Every build also writes `_headers` (security headers, including a
+`cloudflare.config.ts`). Every push to `main` builds and deploys the site automatically (Cloudflare Workers Builds,
+connected to this repository; build logs are in the Cloudflare dashboard under the `cvweb` Worker). Every build also writes `_headers` (security headers, including a
 Content-Security-Policy that allows the site's inline scripts by hash) and `_redirects`; see
 `integrations/security-headers.mjs`. Don't use inline event handlers such as `onclick=""`: the policy blocks them.
 
@@ -17,7 +18,7 @@ michalopoulos.dev.
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # build for Cloudflare
-npm run deploy   # build and deploy to Cloudflare (cf deploy; needs `cf auth login`)
+npm run deploy   # deploy by hand without pushing (cf deploy; needs `cf auth login`)
 ```
 
 ## Edit the content
