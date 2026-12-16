@@ -1,13 +1,11 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/cv';
+// The armored key is bundled from public/ at build time, so the page and the download never drift apart.
+// (A plain import, because the pages are rendered inside Cloudflare's runtime, which has no file system.)
+import armoredKey from '../../public/pgp.asc?raw';
 
-// The armored key is read from public/ at build time, so the page and the download never drift apart.
-const pgpKey = profile.pgp.fingerprint
-  ? fs.readFileSync(path.join(process.cwd(), 'public', profile.pgp.file), 'utf8').trim()
-  : '';
+const pgpKey = profile.pgp.fingerprint ? armoredKey.trim() : '';
 const keyUrl = new URL(profile.pgp.file, Astro.site ?? Astro.url).href;
 const importCommand = `curl -sL ${keyUrl} | gpg --import`;
 ---

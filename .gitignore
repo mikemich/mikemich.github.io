@@ -6,3 +6,12 @@ dist/
 # Local-only: tool config and content that must not be published (e.g. the BEP until it's cleared).
 .claude/
 private/
+design-proposal/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+.cloudflare/

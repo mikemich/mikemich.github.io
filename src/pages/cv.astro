@@ -36,7 +36,7 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
           <button type="button" data-mode="full" aria-pressed="true">Full</button>
           <button type="button" data-mode="compact" aria-pressed="false">One page</button>
         </div>
-        <button type="button" class="print" onclick="window.print()">Download PDF</button>
+        <button type="button" class="print">Download PDF</button>
       </div>
     </div>
 
@@ -556,6 +556,9 @@ const linkLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').repla
 </style>
 
 <script>
+  // A listener rather than onclick="", which the site's Content-Security-Policy blocks.
+  document.querySelector('.print')?.addEventListener('click', () => window.print());
+
   const paper = document.querySelector<HTMLElement>('.paper');
   const buttons = document.querySelectorAll<HTMLButtonElement>('.mode button');
 

@@ -82,7 +82,8 @@ const nav = [
     padding-block: 6px;
   }
 
-  /* Green underline from the Figma nav (75px under "Projects"). */
+  /* Hover: a filled ochre bar grows under the link (ochre all the way, in and out).
+     The page you're on gets the green bar from the Figma nav instead. */
   .site-nav a::after {
     content: '';
     position: absolute;
@@ -90,10 +91,14 @@ const nav = [
     right: 0;
     bottom: 0;
     height: 2px;
-    background: var(--accent);
+    background: var(--nav-hover);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
+  }
+
+  .site-nav a[aria-current]::after {
+    background: var(--accent);
   }
 
   .site-nav a:hover::after,

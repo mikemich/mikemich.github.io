@@ -10,14 +10,16 @@
   --accent-soft: #73f298;
   --glow-green: #2eee66;
   --glow-blue: #296bcd;
-  --line: rgba(255, 255, 255, 0.12);
+  --line: rgba(255, 255, 255, 0.08);
+  /* Menu underline on hover (the current page stays green). */
+  --nav-hover: #b8943f;
 
   --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Figma frame is 1920 wide with 158px side margins. */
-  --max: 1604px;
-  --gutter: clamp(16px, 8.2vw, 158px);
-  --gap: clamp(20px, 2.2vw, 40px);
+  /* Airier than the Figma frame: a narrower page and wider side margins. */
+  --max: 1400px;
+  --gutter: clamp(20px, 9vw, 180px);
+  --gap: clamp(24px, 2.8vw, 56px);
 
   color-scheme: dark;
 }
@@ -53,7 +55,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   position: relative;
   overflow-x: clip;
@@ -95,16 +97,17 @@ p {
 }
 
 .section {
-  padding-block: clamp(64px, 9vw, 140px) 0;
+  padding-block: clamp(96px, 12vw, 200px) 0;
 }
 
 .section-title {
-  font-size: clamp(28px, 2.4vw, 40px);
-  font-weight: 300;
+  font-size: clamp(26px, 2.2vw, 36px);
+  font-weight: 200;
+  letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-bottom: clamp(32px, 4vw, 56px);
+  gap: 28px;
+  margin-bottom: clamp(44px, 5vw, 80px);
 }
 
 .section-title::after {
@@ -171,12 +174,13 @@ p {
 
 /* Rendered Markdown (project breakdowns). */
 .prose {
-  max-width: 72ch;
+  max-width: 68ch;
+  line-height: 1.75;
   color: var(--text-muted);
 }
 
 .prose > * + * {
-  margin-top: 1.1em;
+  margin-top: 1.3em;
 }
 
 .prose h2 {
