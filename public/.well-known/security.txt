@@ -1,0 +1,6 @@
+# Found a security problem on michalopoulos.dev or in one of my projects? Thanks for telling me.
+Contact: mailto:michail@michalopoulos.dev
+Encryption: https://michalopoulos.dev/pgp.asc
+Preferred-Languages: en, el
+Canonical: https://michalopoulos.dev/.well-known/security.txt
+Expires: 2027-12-16T00:00:00.000Z
