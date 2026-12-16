@@ -82,7 +82,7 @@ const nav = [
     padding-block: 6px;
   }
 
-  /* Hover: a filled ochre bar grows under the link (ochre all the way, in and out).
+  /* Hover or keyboard focus: an ochre bar sweeps in from the left and leaves to the right.
      The page you're on gets the green bar from the Figma nav instead. */
   .site-nav a::after {
     content: '';
@@ -93,17 +93,32 @@ const nav = [
     height: 2px;
     background: var(--nav-hover);
     transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s ease;
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .site-nav a[aria-current]::after {
     background: var(--accent);
+    transform: scaleX(1);
   }
 
-  .site-nav a:hover::after,
-  .site-nav a[aria-current]::after {
+  /* Only on devices with a real pointer, so a tap on a phone doesn't leave the bar stuck on. */
+  @media (hover: hover) {
+    .site-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  .site-nav a:focus-visible::after {
     transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav a::after {
+      transition: none;
+    }
   }
 
   .menu-toggle {
