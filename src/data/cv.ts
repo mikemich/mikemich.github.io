@@ -3,7 +3,7 @@
 // Photos are separate too: drop images into src/assets/photos.
 
 export const profile = {
-  name: 'Michalis Michalopoulos',
+  name: 'Michail Michalopoulos',
   fullName: 'Michail Andreas Michalopoulos',
   role: 'Automotive/Electrical Engineer',
   headline: 'Electrical Engineering student · Automotive Technology · TU/e',

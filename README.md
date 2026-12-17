@@ -1,6 +1,6 @@
 # cvweb
 
-Personal website and CV for Michalis Michalopoulos: projects, tools, security writeups, photography and a
+Personal website and CV for Michail Michalopoulos: projects, tools, security writeups, photography and a
 printable CV. Built with [Astro](https://astro.build) from the "Personal Website" Figma design.
 
 Live at **https://michalopoulos.dev/**, hosted on Cloudflare (Workers static assets, configured in
