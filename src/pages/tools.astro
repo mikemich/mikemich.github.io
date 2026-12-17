@@ -55,7 +55,13 @@ const split = (title: string) => {
                         {name} <Icon name="arrow" size={22} />
                       </a>
                     </h3>
-                    {tool.data.tags[0] && <span class="lang">{tool.data.tags[0]}</span>}
+                    {tool.data.demo ? (
+                      <span class="demo-seal" title="A cut-down version with one prepared example">
+                        Demo
+                      </span>
+                    ) : (
+                      tool.data.tags[0] && <span class="lang">{tool.data.tags[0]}</span>
+                    )}
                   </div>
                   {kind && <p class="kind">{kind}</p>}
                   <p class="summary">{tool.data.summary}</p>
@@ -157,6 +163,19 @@ const split = (title: string) => {
     text-transform: uppercase;
     color: var(--accent);
     white-space: nowrap;
+  }
+
+  /* Marks a tool whose version here is a demo, not the full thing. */
+  .demo-seal {
+    flex-shrink: 0;
+    padding: 3px 10px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   .kind {

@@ -1,5 +1,4 @@
 ---
-draft: true # hidden from the site; set to false to bring it back
 title: Riffwise – Song Analysis and Practice App
 summary: A web app that splits a song into instruments and detects its chords, key, tempo, meter and drums, then turns it into a practice session with loops, tabs and lyrics.
 year: '2026'
@@ -11,6 +10,9 @@ highlights:
   - Multi-stem player on one sample-accurate Web Audio clock, deployable as a Docker image
 featured: false
 order: 11
+live: /tools/riffwise/
+demo: true
+tool: Audio & music
 ---
 
 ## What it is
@@ -18,6 +20,14 @@ order: 11
 You upload a track and Riffwise separates the instruments, finds the chords, key, tempo and
 meter, and builds a practice view around it: loops, slow-down without pitch change, transposing,
 chord diagrams, tabs and lyrics lined up with the vocals.
+
+## The demo on this site
+
+[The version under Tools](/tools/riffwise/) is a demo with one song, already processed: a
+75-second excerpt of "I Feel You" by Kevin MacLeod ([incompetech.com](https://incompetech.com)),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Everything after the
+analysis runs in your browser: the mixer, chords, loops, slow-down, tabs, theory and ear training.
+Uploading songs and transposing need the server, so they're turned off there.
 
 ## How it works
 
