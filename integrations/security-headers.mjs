@@ -35,13 +35,14 @@ async function inlineScriptHashes(dir) {
 const csp = (scriptHashes, { wasm = false } = {}) =>
   [
     "default-src 'none'",
-    `script-src 'self'${wasm ? " 'wasm-unsafe-eval'" : ''} ${scriptHashes.join(' ')}`.trim(),
+    // static.cloudflareinsights.com serves the Cloudflare Web Analytics script, which reports to cloudflareinsights.com.
+    `script-src 'self' https://static.cloudflareinsights.com${wasm ? " 'wasm-unsafe-eval'" : ''} ${scriptHashes.join(' ')}`.trim(),
     // Inline styles stay allowed: Astro inlines small stylesheets and code highlighting uses style attributes.
     // CSS cannot run code, so this is a much smaller risk than inline scripts.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
