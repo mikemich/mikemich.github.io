@@ -286,6 +286,29 @@ export const kernelPatches: Patch[] = [
   },
 ];
 
+// Vulnerabilities reported to other projects, listed on the Security page (newest first).
+// Only for reports credited in the project's advisory; the fix was written by someone else.
+export type Report = {
+  date: string; // YYYY-MM-DD, when the advisory was published
+  title: string;
+  detail: string;
+  href: string; // the advisory
+  project: string;
+  cve: string;
+};
+
+export const reports: Report[] = [
+  {
+    date: '2026-12-11',
+    title: 'Samba: AES-128-GMAC signing reuses nonces',
+    detail:
+      "Samba signed some session setup error responses with another connection's session key, which helped an attacker in the middle forge SMB signatures. I was one of three credited with reporting this part of the issue. The Samba team wrote the fix.",
+    href: 'https://www.samba.org/samba/security/CVE-2026-126983.html',
+    project: 'Samba',
+    cve: 'CVE-2026-126983',
+  },
+];
+
 // The Tools page (/tools) lists every project with a `tool:` group in its frontmatter,
 // in this group order. Groups not listed here come last.
 export const toolGroups = [
