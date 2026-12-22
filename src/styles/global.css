@@ -225,6 +225,35 @@ p {
   border-radius: 4px;
 }
 
+/* Long paths and identifiers wrap instead of widening the page on phones. */
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.35rem 1.25rem 0.35rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th:empty {
+  padding: 0;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+.prose td:first-child {
+  min-width: 6.5rem;
+}
+
 .prose pre {
   background: var(--surface-2);
   padding: 20px;

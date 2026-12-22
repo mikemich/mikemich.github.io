@@ -264,6 +264,7 @@ export const kernelPatches: Patch[] = [
     detail: 'Offloaded GRE flows hit a kernel warning reported by syzbot (a crash with panic_on_warn) and were torn down right away.',
     href: 'https://git.kernel.org/torvalds/c/46ecda278f6e',
     stable: true,
+    cve: 'CVE-2026-145943',
   },
   {
     date: '2026-10-20',

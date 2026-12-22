@@ -20,7 +20,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft && d
 // Kernel work, shown as one entry next to the CTF result.
 const kernelCves = kernelPatches.flatMap((k) => (k.cve ? [k.cve] : []));
 const kernelLine = `${kernelPatches.length} bug fixes merged into mainline Linux, mostly in ksmbd, the in-kernel SMB server${
-  kernelCves.length ? `, including ${kernelCves.join(' and ')}` : ''
+  kernelCves.length ? `, including ${new Intl.ListFormat('en-GB').format(kernelCves)}` : ''
 }.`;
 
 const site = Astro.site ? Astro.site.host : '';

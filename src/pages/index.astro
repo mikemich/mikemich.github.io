@@ -11,12 +11,9 @@ import { profilePhoto } from '../data/profilePhoto';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
 
-// Security highlights: the CVE (linking to its writeup), the kernel patch count and the best CTF result.
+// Security highlights: the kernel patch count, the CVE writeups and the best CTF result.
 const writeups = await getCollection('writeups', ({ data }) => !data.draft);
-const writeupFor = (cve?: string) => (cve ? writeups.find((w) => w.data.title.includes(cve)) : undefined);
-// The newest CVE that has a writeup: the card's text is about that writeup.
-const cvePatch = kernelPatches.find((p) => writeupFor(p.cve));
-const cveWriteup = writeupFor(cvePatch?.cve);
+const cveWriteups = kernelPatches.flatMap((p) => writeups.filter((w) => p.cve && w.data.title.includes(p.cve)));
 const ctf = awards.find((a) => a.ctf);
 const highlights = [
   kernelPatches.length > 0 && {
@@ -25,11 +22,11 @@ const highlights = [
     href: '/security#kernel',
     link: 'See the patches',
   },
-  cvePatch && {
-    big: 'A ksmbd writeup',
-    text: `How one of those fixes, a session bug, became ${cvePatch.cve}.`,
-    href: cveWriteup ? `/security/${cveWriteup.id}` : cvePatch.href,
-    link: cveWriteup ? 'Read the writeup' : 'See the fix',
+  cveWriteups.length > 0 && {
+    big: 'Kernel CVE writeups',
+    text: `What went wrong and how it was fixed, for ${cveWriteups.length} of those bugs that ${cveWriteups.length === 1 ? 'was' : 'were'} assigned a CVE.`,
+    href: cveWriteups.length === 1 ? `/security/${cveWriteups[0].id}` : '/security#writeups',
+    link: cveWriteups.length === 1 ? 'Read the writeup' : 'Read the writeups',
   },
   ctf && {
     big: 'CTFs with my team',
