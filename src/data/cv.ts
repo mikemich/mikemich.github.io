@@ -226,9 +226,10 @@ export const kernelPatches: Patch[] = [
   {
     date: '2026-12-03',
     subject: 'smb: compress: fix LZ77 match length on big-endian',
-    detail: "The SMB client's LZ77 compressor counted matching bytes from the wrong end on big-endian machines, which could corrupt compressed data.",
+    detail: 'The SMB LZ77 compressor counted matching bytes from the wrong end on big-endian machines, which could corrupt compressed data and write past the end of a kernel buffer.',
     href: 'https://git.kernel.org/torvalds/c/9b62aa64ed00',
     stable: true,
+    cve: 'CVE-2026-146275',
   },
   {
     date: '2026-11-13',

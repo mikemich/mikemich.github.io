@@ -13,8 +13,10 @@ const featured = projects.filter((p) => p.data.featured);
 
 // Security highlights: the CVE (linking to its writeup), the kernel patch count and the best CTF result.
 const writeups = await getCollection('writeups', ({ data }) => !data.draft);
-const cvePatch = kernelPatches.find((p) => p.cve);
-const cveWriteup = cvePatch && writeups.find((w) => w.data.title.includes(cvePatch.cve!));
+const writeupFor = (cve?: string) => (cve ? writeups.find((w) => w.data.title.includes(cve)) : undefined);
+// The newest CVE that has a writeup: the card's text is about that writeup.
+const cvePatch = kernelPatches.find((p) => writeupFor(p.cve));
+const cveWriteup = writeupFor(cvePatch?.cve);
 const ctf = awards.find((a) => a.ctf);
 const highlights = [
   kernelPatches.length > 0 && {
